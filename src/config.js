@@ -21,11 +21,12 @@ module.exports = {
       url: '/resume.pdf',
       ariaLabel: 'CV in English (PDF)',
     },
-    {
-      name: 'ResumeFr',
-      url: '/resume_fr.pdf',
-      ariaLabel: 'CV in French (PDF)',
-    },
+    // Temporarily hidden — uncomment to restore French CV link across nav, hero, menu, footer, and social rail.
+    // {
+    //   name: 'ResumeFr',
+    //   url: '/resume_fr.pdf',
+    //   ariaLabel: 'CV in French (PDF)',
+    // },
   ],
 
   navLinks: [

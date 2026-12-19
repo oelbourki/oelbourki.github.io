@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'gatsby';
 import { useLocation } from '@gatsbyjs/reach-router';
 import styled from 'styled-components';
-import { navLinks } from '@config';
+import { navLinks, socialMedia } from '@config';
 import { KEY_CODES } from '@utils';
 import { IconResume, IconGitHub, IconLinkedin } from '@components/icons';
 
@@ -198,6 +198,7 @@ const Menu = () => {
   const [portalReady, setPortalReady] = useState(false);
 
   const toggleMenu = () => setMenuOpen(open => !open);
+  const resumeFrLink = socialMedia.find(s => s.name === 'ResumeFr');
 
   const buttonRef = useRef(null);
   const navRef = useRef(null);
@@ -327,10 +328,16 @@ const Menu = () => {
               <IconResume />
               Resume
             </a>
-            <a href="/resume_fr.pdf" target="_blank" rel="noopener noreferrer">
-              <IconResume />
-              CV FR
-            </a>
+            {resumeFrLink && (
+              <a
+                href={resumeFrLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={resumeFrLink.ariaLabel || 'CV in French (PDF)'}>
+                <IconResume />
+                CV FR
+              </a>
+            )}
             <a href="https://github.com/oelbourki" target="_blank" rel="noopener noreferrer">
               <IconGitHub />
               GitHub

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
+import { socialMedia } from '@config';
 import { IconEmail, IconResume } from '@components/icons';
 import { loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
@@ -211,6 +212,7 @@ const FactValue = styled.div`
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const resumeFrLink = socialMedia.find(s => s.name === 'ResumeFr');
 
   useEffect(() => {
     setIsMounted(true);
@@ -258,12 +260,18 @@ const Hero = () => {
             </span>
             Resume
           </BtnOutline>
-          <BtnOutline href="/resume_fr.pdf" target="_blank" rel="noreferrer">
-            <span aria-hidden="true">
-              <IconResume />
-            </span>
-            CV FR
-          </BtnOutline>
+          {resumeFrLink && (
+            <BtnOutline
+              href={resumeFrLink.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={resumeFrLink.ariaLabel || 'CV in French (PDF)'}>
+              <span aria-hidden="true">
+                <IconResume />
+              </span>
+              CV FR
+            </BtnOutline>
+          )}
         </CtaRow>
       </HeroCopy>
 
