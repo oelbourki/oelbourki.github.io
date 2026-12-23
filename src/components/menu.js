@@ -181,7 +181,6 @@ const StyledSidebar = styled.aside`
 
 const extraLinks = [
   { name: 'Certifications', url: '/#certifications' },
-  { name: 'Writing', url: '/pensieve' },
 ];
 
 const navLinkIsActive = (location, url) => {
@@ -209,7 +208,7 @@ const Menu = () => {
   let lastFocusableEl;
 
   const setFocusables = () => {
-    if (!buttonRef.current || !navRef.current) return;
+    if (!buttonRef.current || !navRef.current) {return;}
     menuFocusables = [buttonRef.current, ...Array.from(navRef.current.querySelectorAll('a'))];
     firstFocusableEl = menuFocusables[0];
     lastFocusableEl = menuFocusables[menuFocusables.length - 1];
@@ -284,12 +283,12 @@ const Menu = () => {
 
   // Close when clicking outside hamburger + drawer (drawer is portaled to body)
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!menuOpen) {return undefined;}
 
     const listener = event => {
       const target = event.target;
-      if (buttonRef.current?.contains(target)) return;
-      if (sidebarRef.current?.contains(target)) return;
+      if (buttonRef.current?.contains(target)) {return;}
+      if (sidebarRef.current?.contains(target)) {return;}
       setMenuOpen(false);
     };
 

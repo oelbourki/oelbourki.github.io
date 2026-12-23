@@ -14,3 +14,16 @@
   to = "/sitemap-index.xml"
   status = 200
   force = true
+
+# Old blog path, kept working for existing links
+[[redirects]]
+  from = "/pensieve/*"
+  to = "/writing/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pensieve"
+  to = "/writing/"
+  status = 301
+  force = true

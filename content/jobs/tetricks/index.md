@@ -1,6 +1,6 @@
 ---
 date: '2023-06-01'
-title: 'AI Engineer · Fixed-term contract'
+title: 'Founding AI Engineer · Fixed-term contract'
 company: 'Tetricks'
 location: 'Remote'
 range: 'Jun 2023 – Jun 2024'

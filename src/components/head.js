@@ -7,7 +7,7 @@ import config from '@config';
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
-const Head = ({ title, description, image }) => {
+const Head = ({ title, description, image, lang }) => {
   const { pathname } = useLocation();
 
   const { site } = useStaticQuery(
@@ -43,7 +43,7 @@ const Head = ({ title, description, image }) => {
 
   const sameAs = [
     ...((config.socialMedia || [])
-      .filter(s => s.name === 'GitHub' || s.name === 'Linkedin' || s.name === 'Website')
+      .filter(s => s.name === 'GitHub' || s.name === 'Linkedin')
       .map(s => s.url)),
     'https://huggingface.co/oelbourki',
   ].filter((url, i, arr) => url && arr.indexOf(url) === i);
@@ -73,7 +73,7 @@ const Head = ({ title, description, image }) => {
     },
     homeLocation: {
       '@type': 'Place',
-      name: 'Carrières-sous-Poissy, Île-de-France · Rabat, Morocco',
+      name: 'Paris / Île-de-France · Rabat, Morocco',
     },
   };
 
@@ -94,7 +94,7 @@ const Head = ({ title, description, image }) => {
       title={seo.title}
       defaultTitle={defaultTitle}
       titleTemplate={title ? `%s | oelbourki.com` : null}>
-      <html lang="en" />
+      <html lang={lang || 'en'} />
       <meta charSet="utf-8" />
 
       <link rel="canonical" href={seo.url} />
@@ -135,4 +135,5 @@ Head.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
   image: PropTypes.string,
+  lang: PropTypes.string,
 };

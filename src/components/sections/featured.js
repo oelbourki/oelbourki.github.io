@@ -398,7 +398,9 @@ const Featured = () => {
     .sort((a, b) => {
       const orderA = a.node.frontmatter.order ?? 999;
       const orderB = b.node.frontmatter.order ?? 999;
-      if (orderA !== orderB) return orderA - orderB;
+      if (orderA !== orderB) {
+        return orderA - orderB;
+      }
       const dateA = new Date(a.node.frontmatter.date || 0).getTime();
       const dateB = new Date(b.node.frontmatter.date || 0).getTime();
       return dateA - dateB;
@@ -442,7 +444,7 @@ const Featured = () => {
                     </div>
 
                     <h3 className="project-title">
-                      <a href={external || github || '#'}>{title}</a>
+                      <a href={external || github || cta || '#'}>{title}</a>
                     </h3>
 
                     <div
@@ -480,7 +482,7 @@ const Featured = () => {
 
                 {hasCover && (
                   <div className="project-image">
-                    <a href={external || github || coverUrl || '#'}>
+                    <a href={external || github || cta || coverUrl || '#'}>
                       {image ? (
                         <GatsbyImage image={image} alt={title} className="img" />
                       ) : (

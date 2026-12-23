@@ -7,4 +7,4 @@ range: 'Oct 2019 – Jan 2022'
 url: ''
 ---
 
-- Founded 1337 AI (300+ members). Workshops, ThinkAI 2023 & HackAI 2024–25 mentoring — see Community.
+- Founded 1337 AI (300+ members). Workshops, then mentoring at ThinkAI 2023–24 and HackAI 2025 — see Community.

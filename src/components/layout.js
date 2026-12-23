@@ -10,7 +10,7 @@ const StyledContent = styled.div`
   min-height: 100vh;
 `;
 
-const Layout = ({ children, location, title, description }) => {
+const Layout = ({ children, location, title, description, lang }) => {
   const isHome = location.pathname === '/';
   const [isLoading, setIsLoading] = useState(isHome);
   const finishLoading = useCallback(() => setIsLoading(false), []);
@@ -49,7 +49,7 @@ const Layout = ({ children, location, title, description }) => {
 
   return (
     <>
-      <Head title={title} description={description} />
+      <Head title={title} description={description} lang={lang} />
 
       <div id="root">
         <ThemeProvider theme={theme}>
@@ -84,6 +84,7 @@ Layout.propTypes = {
   location: PropTypes.object.isRequired,
   title: PropTypes.string,
   description: PropTypes.string,
+  lang: PropTypes.string,
 };
 
 export default Layout;

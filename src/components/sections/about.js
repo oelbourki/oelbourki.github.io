@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 
@@ -143,30 +144,17 @@ const skillCategories = [
   {
     id: 'agentic',
     label: 'Agentic AI',
-    skills: [
-      { name: 'LangGraph', highlight: true },
-      { name: 'DeepAgents', highlight: true },
-      { name: 'LangChain', highlight: true },
-      { name: 'CrewAI' },
-      { name: 'Google ADK' },
-      { name: 'DSPy' },
-      { name: 'MCP' },
-      { name: 'Agentic RAG' },
-    ],
+    skills: [{ name: 'LangGraph', highlight: true }, { name: 'DeepAgents' }, { name: 'MCP' }],
   },
   {
     id: 'rag',
     label: 'RAG & Document Intelligence',
     skills: [
       { name: 'GraphRAG', highlight: true },
-      { name: 'Neo4j', highlight: true },
-      { name: 'Hybrid Search' },
-      { name: 'Reranking' },
-      { name: 'Qdrant' },
+      { name: 'Neo4j' },
       { name: 'pgvector' },
-      { name: 'Document AI / OCR' },
-      { name: 'VLMs' },
-      { name: 'Multimodal Retrieval' },
+      { name: 'Qdrant' },
+      { name: 'Reranking' },
     ],
   },
   {
@@ -174,42 +162,27 @@ const skillCategories = [
     label: 'LLM Engineering',
     skills: [
       { name: 'vLLM', highlight: true },
-      { name: 'Inference Optimization', highlight: true },
       { name: 'AWQ/GPTQ' },
-      { name: 'LoRA/QLoRA' },
-      { name: 'Multi-LLM Routing' },
-      { name: 'Structured Generation' },
-      { name: 'Fine-Tuning' },
+      { name: 'Fine-tuning (LoRA)' },
     ],
   },
   {
     id: 'evaluation',
     label: 'Evaluation & Observability',
     skills: [
-      { name: 'RAGAS', highlight: true },
-      { name: 'LangSmith', highlight: true },
-      { name: 'Arize Phoenix' },
+      { name: 'RAG evaluation', highlight: true },
       { name: 'LLM-as-Judge' },
-      { name: 'Agent Evaluation' },
-      { name: 'OpenTelemetry' },
-      { name: 'Prometheus' },
-      { name: 'Grafana' },
+      { name: 'LangSmith' },
     ],
   },
   {
     id: 'mlops',
-    label: 'AI Systems, Cloud & MLOps',
+    label: 'Cloud & MLOps',
     skills: [
       { name: 'Azure', highlight: true },
       { name: 'GCP' },
-      { name: 'AWS' },
       { name: 'Docker' },
       { name: 'Kubernetes' },
-      { name: 'Terraform' },
-      { name: 'CI/CD' },
-      { name: 'Azure DevOps' },
-      { name: 'MLflow' },
-      { name: 'GitOps' },
     ],
   },
   {
@@ -217,21 +190,9 @@ const skillCategories = [
     label: 'Programming',
     skills: [
       { name: 'Python', highlight: true },
-      { name: 'FastAPI', highlight: true },
-      { name: 'Pydantic' },
-      { name: 'SQL' },
+      { name: 'FastAPI' },
       { name: 'PyTorch' },
-      { name: 'C++' },
-      { name: 'CUDA' },
-    ],
-  },
-  {
-    id: 'security',
-    label: 'Security & Governance',
-    skills: [
-      { name: 'LLM Red-Teaming', highlight: true },
-      { name: 'Guardrails', highlight: true },
-      { name: 'Prompt-Injection Defense' },
+      { name: 'C++/CUDA' },
     ],
   },
 ];
@@ -247,65 +208,69 @@ const SkillTokens = ({ skills }) => (
   </>
 );
 
-const About = () => (
-    <StyledAboutSection id="about">
-      <h2 className="numbered-heading">About Me</h2>
+SkillTokens.propTypes = {
+  skills: PropTypes.array.isRequired,
+};
 
-      <div className="inner">
-        <StyledText>
-          <div>
-            <p>
+const About = () => (
+  <StyledAboutSection id="about">
+    <h2 className="numbered-heading">About Me</h2>
+
+    <div className="inner">
+      <StyledText>
+        <div>
+          <p>
               Experienced AI Engineer with <strong>3+ years</strong> in production and{' '}
-              <strong>4.5+ years</strong> in AI/ML including research — systems across retrieval,
+            <strong>4.5+ years</strong> in AI/ML including research — systems across retrieval,
               serving, orchestration, and evaluation. Built multi-agent systems for finance;
               currently shipping AI accelerators in ALTEN&apos;s A3. Founder of a{' '}
-              <strong>300-member</strong> AI engineering community.
-            </p>
+            <strong>300-member</strong> AI engineering community.
+          </p>
 
-            <p>
-              <strong>Education:</strong> École 42 Paris (RNCP 7, IT Architecture Expert — Data
+          <p>
+            <strong>Education:</strong> École 42 Paris (RNCP 7, IT Architecture Expert — Data
               Architecture) · Master&apos;s in AI, Ibn Tofaïl · BSc Computer Science, Ibn Tofaïl ·
               École 1337 (UM6P) · Baccalauréat Mathématiques Sciences A.
-            </p>
+          </p>
 
-            <p className="about-meta" style={{ marginTop: '1.25rem', fontSize: 'var(--fz-sm)', color: 'var(--text-secondary)' }}>
-              <strong style={{ color: 'var(--text-primary)' }}>Languages:</strong> Arabic (native) ·
+          <p className="about-meta" style={{ marginTop: '1.25rem', fontSize: 'var(--fz-sm)', color: 'var(--text-secondary)' }}>
+            <strong style={{ color: 'var(--text-primary)' }}>Languages:</strong> Arabic (native) ·
               English (full professional) · French (professional working)
-            </p>
-          </div>
-        </StyledText>
+          </p>
+        </div>
+      </StyledText>
 
-        <StyledPic>
-          <div className="wrapper">
-            <StaticImage
-              className="img"
-              src="../../images/me-headshot.jpg"
-              width={500}
-              quality={95}
-              formats={['AUTO', 'WEBP']}
-              alt="Professional headshot of Otmane El Bourki, AI Engineer"
-            />
-          </div>
-        </StyledPic>
-      </div>
+      <StyledPic>
+        <div className="wrapper">
+          <StaticImage
+            className="img"
+            src="../../images/me-headshot.jpg"
+            width={500}
+            quality={95}
+            formats={['AUTO', 'WEBP']}
+            alt="Professional headshot of Otmane El Bourki, AI Engineer"
+          />
+        </div>
+      </StyledPic>
+    </div>
 
-      <SkillsBlock>
-        <SkillsHeading>Skills</SkillsHeading>
-        <SkillsFocus>
-          <strong>Focus:</strong> Agentic AI · RAG / GraphRAG · Inference optimization
-        </SkillsFocus>
-        <AllGroups>
-          {skillCategories.map(cat => (
-            <SkillGroup key={cat.id}>
-              <GroupTitle>{cat.label}</GroupTitle>
-              <SkillLine>
-                <SkillTokens skills={cat.skills} />
-              </SkillLine>
-            </SkillGroup>
-          ))}
-        </AllGroups>
-      </SkillsBlock>
-    </StyledAboutSection>
+    <SkillsBlock>
+      <SkillsHeading>Skills</SkillsHeading>
+      <SkillsFocus>
+        <strong>Focus:</strong> Agentic AI · RAG / GraphRAG · Inference optimization
+      </SkillsFocus>
+      <AllGroups>
+        {skillCategories.map(cat => (
+          <SkillGroup key={cat.id}>
+            <GroupTitle>{cat.label}</GroupTitle>
+            <SkillLine>
+              <SkillTokens skills={cat.skills} />
+            </SkillLine>
+          </SkillGroup>
+        ))}
+      </AllGroups>
+    </SkillsBlock>
+  </StyledAboutSection>
 );
 
 export default About;

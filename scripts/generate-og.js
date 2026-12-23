@@ -16,7 +16,7 @@ const title = meta.title || 'Otmane El Bourki';
 // Split title for layout: name line + role line
 const emDash = title.includes('—') ? '—' : title.includes(' - ') ? ' - ' : null;
 const nameLine = emDash ? title.split(emDash)[0].trim() : 'Otmane El Bourki';
-const roleLine = emDash ? title.split(emDash).slice(1).join(emDash).trim() : 'AI Engineer';
+const roleLine = 'AI Engineer · Production LLM & RAG · Agentic AI';
 
 // Dedicated short blurb (location is drawn in the footer — don't repeat it)
 const blurb =
@@ -93,7 +93,7 @@ function buildSvg(width, height) {
 
   <text x="${pad}" y="${blurbStartY}" fill="#a3a3a3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="${bodySize}">${blurbTspans}</text>
 
-  <text x="${pad}" y="${height - pad}" fill="#6e6e6e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${labelSize}">Carrières-sous-Poissy, Île-de-France, France</text>
+  <text x="${pad}" y="${height - pad}" fill="#6e6e6e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${labelSize}">Paris / Île-de-France</text>
 </svg>`;
 }
 

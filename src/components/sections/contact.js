@@ -78,9 +78,9 @@ const Contact = () => {
       <h2 className="title">Let&apos;s build something meaningful</h2>
 
       <p className="body">
-        Although I&apos;m not currently looking for new opportunities, my inbox is always open.
-        Whether you have a question about production LLM systems or just want to say hello,
-        I&apos;ll do my best to get back to you.
+        I like hard problems in production LLM systems: retrieval you can trust, agents that hold
+        up, inference that stays affordable. I&apos;m always glad to talk with teams working on
+        them, especially around Paris. If that sounds like yours, my inbox is open.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>

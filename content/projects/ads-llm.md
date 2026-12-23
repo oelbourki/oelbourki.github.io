@@ -2,8 +2,8 @@
 date: '2024-01-01'
 order: 2
 title: 'Ads-LLM'
-github: 'https://github.com/oelbourki/ads-llm'
-external: 'https://ads-llm.com'
+github: ''
+external: ''
 tech:
   - LLM
   - Llava
@@ -11,7 +11,7 @@ tech:
   - Keybert
   - Vertex AI
 label: 'Independent R&D'
-showInProjects: true
+showInProjects: false
 ---
 
 Matched articles to ads with KeyBERT + a custom LLaVA model on Vertex AI, enforcing disallowed-keyword rules and storing descriptors in Supabase.

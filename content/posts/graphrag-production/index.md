@@ -3,7 +3,7 @@ title: GraphRAG in Production — Hybrid Retrieval That Auditors Can Trust
 description: How Neo4j knowledge graphs plus vector and full-text retrieval produce explainable answers for financial due diligence — patterns from building a GraphRAG knowledge engine.
 date: '2026-03-01'
 draft: false
-slug: '/pensieve/graphrag-production'
+slug: '/writing/graphrag-production'
 tags:
   - GraphRAG
   - Neo4j
@@ -63,6 +63,6 @@ Treat the LLM as a reasoner over evidence, not as the system of record.
 
 ## What I am shipping next
 
-These patterns underpin the **GraphRAG Knowledge Engine** featured on this site: Neo4j knowledge graphs, hybrid vector and full-text retrieval, and LLM reasoning aimed at due diligence and risk analysis. Client-facing deployment details stay private until the customer environment is public; the architecture above is the portable part.
+These patterns underpin the **GraphRAG Knowledge Engine** featured on this site: Neo4j knowledge graphs, hybrid vector and full-text retrieval, and LLM reasoning aimed at due diligence and risk analysis. The implementation is private for now; the architecture above is the portable part.
 
 If you are evaluating GraphRAG vs “bigger context window,” start with retrieval quality and provenance. Model upgrades are easy to swap. A trustworthy evidence layer is not.

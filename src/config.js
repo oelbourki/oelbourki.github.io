@@ -1,7 +1,7 @@
 module.exports = {
   email: 'otmane.elbourki@gmail.com',
   phone: '+33 7 75 73 57 51',
-  location: 'Carrières-sous-Poissy, Île-de-France · Rabat, Morocco',
+  location: 'Paris / Île-de-France · Rabat, Morocco',
 
   socialMedia: [
     {
@@ -11,10 +11,6 @@ module.exports = {
     {
       name: 'Linkedin',
       url: 'https://www.linkedin.com/in/oelbourki',
-    },
-    {
-      name: 'Website',
-      url: 'https://oelbourki.com',
     },
     {
       name: 'Resume',
@@ -39,12 +35,16 @@ module.exports = {
       url: '/#jobs',
     },
     {
+      name: 'Work',
+      url: '/#projects',
+    },
+    {
       name: 'Community',
       url: '/#community',
     },
     {
-      name: 'Work',
-      url: '/#projects',
+      name: 'Writing',
+      url: '/writing',
     },
     {
       name: 'Contact',

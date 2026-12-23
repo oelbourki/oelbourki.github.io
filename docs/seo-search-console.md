@@ -11,7 +11,7 @@ Open these URLs (all should return **200**):
 - https://oelbourki.com/sitemap-0.xml
 - https://oelbourki.com/sitemap.xml — rewrite to the index (200)
 
-Skim `sitemap-0.xml` for `/`, `/pensieve/`, post slugs, and `/archive/`.
+Skim `sitemap-0.xml` for `/`, `/writing/`, post slugs, and `/archive/`.
 
 ## 2. Google Search Console
 
@@ -20,7 +20,7 @@ Skim `sitemap-0.xml` for `/`, `/pensieve/`, post slugs, and `/archive/`.
 3. Wait until status is **Success** (can take hours).
 4. **URL inspection** → request indexing for:
    - `https://oelbourki.com/`
-   - `https://oelbourki.com/pensieve/`
+   - `https://oelbourki.com/writing/`
    - One strong post (e.g. GraphRAG or multi-agent)
 
 ## 3. Profile link check
@@ -34,5 +34,5 @@ Confirm these still point at `https://oelbourki.com`:
 ## 4. Spot-check share previews
 
 - Homepage title/description match `siteMetadata` in `gatsby-config.js`
-- A Pensieve post shows **post** title + description (not the homepage blurb)
+- A Writing post shows **post** title + description (not the homepage blurb)
 - View source: `rel="canonical"`, Person + WebSite JSON-LD on the homepage

@@ -12,7 +12,7 @@ tech:
   - High-Performance
   - AI
 label: 'Open Source'
-showInProjects: true
+showInProjects: false
 ---
 
 Built a Python/CUDA linear-algebra library for high-throughput vector and matrix ops aimed at AI and numerical workloads.

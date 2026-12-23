@@ -3,7 +3,7 @@ title: Multi-Agent Orchestration with LangGraph — Patterns That Survive Produc
 description: Supervisor routing, specialized agents, tool use, and failure modes from shipping real-estate and data-analyst multi-agent systems on LangGraph and DeepAgents.
 date: '2026-03-15'
 draft: false
-slug: '/pensieve/multi-agent-orchestration'
+slug: '/writing/multi-agent-orchestration'
 tags:
   - Multi-Agent
   - LangGraph

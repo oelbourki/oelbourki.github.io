@@ -3,7 +3,7 @@ date: '2024-01-01'
 order: 3
 title: 'Automated Newsletter Generator'
 github: 'https://github.com/oelbourki/Automated-Newsletter-Generator-with-CrewAI-and-Exa'
-external: 'https://github.com/oelbourki/Automated-Newsletter-Generator-with-CrewAI-and-Exa'
+external: ''
 tech:
   - LLM
   - AI Agents
@@ -11,7 +11,7 @@ tech:
   - LangChain
   - Streamlit
 label: 'Independent R&D'
-showInProjects: true
+showInProjects: false
 ---
 
 Orchestrated CrewAI research agents with Exa retrieval and LangChain summarization, then exposed the pipeline through a Streamlit UI for automated newsletters.

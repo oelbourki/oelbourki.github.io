@@ -39,7 +39,7 @@ const CertCard = styled.a`
   transition: border-color 0.2s;
   color: inherit;
 
-  &:hover {
+  &[href]:hover {
     border-color: var(--accent-border);
   }
 `;
@@ -99,31 +99,27 @@ const primaryCerts = [
     abbr: 'LG',
     title: 'LangChain',
     sub: 'Introduction to LangGraph · May 2025',
-    url: 'https://www.langchain.com/',
   },
   {
     abbr: 'RT',
     title: 'DeepLearning.AI',
     sub: 'Red Teaming LLM Applications · Jan 2025',
-    url: 'https://www.deeplearning.ai/',
   },
   {
     abbr: 'RAG',
     title: 'DeepLearning.AI',
     sub: 'Building & Evaluating Advanced RAG · Dec 2024',
-    url: 'https://www.deeplearning.ai/',
   },
   {
     abbr: 'FT',
     title: 'DeepLearning.AI',
     sub: 'Finetuning LLMs with Lamini · Dec 2024',
-    url: 'https://www.deeplearning.ai/',
   },
   {
-    abbr: 'EP',
-    title: 'École Polytechnique',
-    sub: 'Winter School: Generative AI · Mar 2024',
-    url: 'https://www.polytechnique.edu/',
+    abbr: 'ECC',
+    title: 'École Centrale Casablanca',
+    sub: 'Winter School: Generative AI, with École Polytechnique · Mar 2024',
+    url: '/winter_school.pdf',
   },
 ];
 
@@ -136,19 +132,16 @@ const moreCerts = [
     abbr: 'Q',
     title: 'DeepLearning.AI',
     sub: 'Quantization Fundamentals (Hugging Face) · Dec 2024',
-    url: 'https://www.deeplearning.ai/',
   },
   {
     abbr: 'VD',
     title: 'DeepLearning.AI',
     sub: 'Vector Databases with Weaviate · Dec 2024',
-    url: 'https://www.deeplearning.ai/',
   },
   {
     abbr: 'OPS',
     title: 'DeepLearning.AI',
     sub: 'LLMOps with Google Cloud · Dec 2024',
-    url: 'https://www.deeplearning.ai/',
   },
   {
     abbr: 'AWS',
@@ -160,7 +153,6 @@ const moreCerts = [
     abbr: 'IN',
     title: 'Inria',
     sub: 'Machine Learning in Python with scikit-learn · Jul 2021',
-    url: 'https://www.inria.fr/',
   },
   {
     abbr: 'ICL',
@@ -194,7 +186,9 @@ const Certifications = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (prefersReducedMotion || !revealContainer.current) return;
+    if (prefersReducedMotion || !revealContainer.current) {
+      return;
+    }
     sr.reveal(revealContainer.current, srConfig());
   }, [prefersReducedMotion]);
 
@@ -205,8 +199,12 @@ const Certifications = () => {
       <h2 className="numbered-heading">Certifications</h2>
 
       <Grid>
-        {visible.map((cert, i) => (
-          <CertCard key={`${cert.abbr}-${cert.sub}`} href={cert.url} target="_blank" rel="noopener noreferrer">
+        {visible.map(cert => (
+          <CertCard
+            key={`${cert.abbr}-${cert.sub}`}
+            {...(cert.url
+              ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' }
+              : { as: 'div' })}>
             <CertLogo>{cert.abbr}</CertLogo>
             <CertMeta>
               <CertName>{cert.title}</CertName>

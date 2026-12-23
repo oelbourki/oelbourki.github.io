@@ -14,7 +14,6 @@ import {
 } from '@components';
 
 const StyledMainContainer = styled.main`
-  counter-reset: section;
 `;
 
 const IndexPage = ({ location }) => (
@@ -23,10 +22,10 @@ const IndexPage = ({ location }) => (
       <Hero />
       <About />
       <Jobs />
-      <Community />
-      <Certifications />
       <Featured />
       <Projects />
+      <Community />
+      <Certifications />
       <Contact />
     </StyledMainContainer>
   </Layout>

@@ -13,7 +13,7 @@ tech:
   - GitLab
   - CI/CD
 label: 'Independent R&D'
-showInProjects: true
+showInProjects: false
 ---
 
 Stood up K3s/K3D clusters with Argo CD GitOps and GitLab CI/CD to practice production-style Kubernetes delivery workflows.

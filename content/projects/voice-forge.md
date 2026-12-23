@@ -1,8 +1,7 @@
 ---
-order: 4
+order: 2
 date: '2024-09-01'
 title: 'VoiceForge'
-cover: './cover.png'
 github: 'https://github.com/oelbourki/VoiceForge'
 external: ''
 label: 'Open Source'
@@ -13,6 +12,7 @@ tech:
   - Voice Cloning
   - TTS
   - On-Device
+showInProjects: true
 ---
 
 Open-source, on-device voice cloning and text-to-speech (TTS) application built with NeuTTS Air, Python, and Gradio. Supports instant speaker cloning from a few seconds of audio for privacy-preserving, local voice synthesis.

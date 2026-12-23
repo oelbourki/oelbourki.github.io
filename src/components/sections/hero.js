@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { Link } from 'gatsby';
 import styled from 'styled-components';
 import { socialMedia } from '@config';
 import { IconEmail, IconResume } from '@components/icons';
@@ -56,6 +57,10 @@ const HeroMeta = styled.p`
   line-height: 1.4;
   color: var(--text-secondary);
   font-family: var(--font-mono);
+
+  a {
+    ${({ theme }) => theme.mixins.inlineLink};
+  }
 `;
 
 const HeroName = styled.h1`
@@ -221,7 +226,12 @@ const Hero = () => {
   const inner = (
     <HeroGrid>
       <HeroCopy>
-        <HeroMeta>Carrières-sous-Poissy, Île-de-France · Rabat, Morocco</HeroMeta>
+        <HeroMeta>
+          Paris / Île-de-France · Rabat, Morocco ·{' '}
+          <Link to="/fr" lang="fr" hrefLang="fr">
+            Français
+          </Link>
+        </HeroMeta>
         <HeroName>Otmane El Bourki</HeroName>
         <HeroRole>AI Engineer · 3+ years in production</HeroRole>
         <HeroFocus>
