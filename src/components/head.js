@@ -38,7 +38,7 @@ const Head = ({ title, description, image, lang }) => {
   const seo = {
     title: title || defaultTitle,
     description: description || defaultDescription,
-    image: `${siteUrl}${image || defaultImage}`,
+    image: `${siteUrl}${image || (lang === 'fr' ? '/share-fr.jpg' : defaultImage)}`,
     url: `${siteUrl}${pathname}`,
   };
 
@@ -115,6 +115,16 @@ const Head = ({ title, description, image, lang }) => {
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:image" content={seo.image} />
+      {!image && <meta property="og:image:width" content="1200" />}
+      {!image && <meta property="og:image:height" content="630" />}
+      {!image && (
+        <meta
+          property="og:image:alt"
+          content={
+            lang === 'fr' ? 'Otmane El Bourki, ingénieur IA' : 'Otmane El Bourki, AI Engineer'
+          }
+        />
+      )}
       <meta property="og:url" content={seo.url} />
       <meta property="og:type" content="website" />
 

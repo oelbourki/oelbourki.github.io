@@ -23,7 +23,6 @@
   "browserslist": "> 0.25%, not dead",
   "scripts": {
     "og:generate": "node scripts/generate-og.js",
-    "prebuild": "npm run og:generate",
     "build": "NODE_OPTIONS=--openssl-legacy-provider gatsby build",
     "develop": "NODE_OPTIONS=\"--openssl-legacy-provider -r ./scripts/gatsby-node22-shim.js\" gatsby develop",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\"",

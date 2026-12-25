@@ -1,123 +1,82 @@
 #!/usr/bin/env node
 /**
- * Generates static/og.png and static/og@2x.png from siteMetadata.
- * Run automatically on `npm run build` (prebuild), or manually: `npm run og:generate`
+ * Draws the images shown when the site is shared (LinkedIn, WhatsApp, Slack...).
+ * Run by hand after a change, on a machine with the Inter font: `npm run og:generate`
+ * The results are committed, so the build server's fonts never change them.
  */
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
 const root = path.join(__dirname, '..');
-const config = require(path.join(root, 'gatsby-config.js'));
-const meta = config.siteMetadata || {};
+const W = 1200;
+const H = 630;
 
-const title = meta.title || 'Otmane El Bourki';
+const versions = {
+  en: {
+    role: 'AI Engineer',
+    focus: 'RAG, agents and inference',
+    results: [
+      ['3×', 'LLM throughput'],
+      ['−47%', 'serving cost'],
+      ['30 min', 'per report, was half a day'],
+    ],
+  },
+  fr: {
+    role: 'Ingénieur IA',
+    focus: 'RAG, agents et inférence',
+    results: [
+      ['3×', 'débit des LLM'],
+      ['−47 %', 'coût d’inférence'],
+      ['30 min', 'par rapport, contre une demi-journée'],
+    ],
+  },
+};
+const columns = [72, 352, 672];
 
-// Split title for layout: name line + role line
-const emDash = title.includes('—') ? '—' : title.includes(' - ') ? ' - ' : null;
-const nameLine = emDash ? title.split(emDash)[0].trim() : 'Otmane El Bourki';
-const roleLine = 'AI Engineer · Production LLM & RAG · Agentic AI';
+const text = (x, y, size, weight, color, value) =>
+  `<text x="${x}" y="${y}" font-family="Inter, sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${value}</text>`;
 
-// Dedicated short blurb (location is drawn in the footer — don't repeat it)
-const blurb =
-  'AI Engineer specializing in production LLM, RAG, and agentic AI — inference optimization, cloud/MLOps, and evaluation.';
-
-const escapeXml = s =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-
-function wrapText(text, maxChars) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (next.length > maxChars && current) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = next;
-    }
-  }
-  if (current) lines.push(current);
-  return lines.slice(0, 3);
-}
-
-function buildSvg(width, height) {
-  const pad = Math.round(width * 0.06);
-  const nameSize = Math.round(width * 0.048);
-  const roleSize = Math.round(width * 0.028);
-  const bodySize = Math.round(width * 0.018);
-  const labelSize = Math.round(width * 0.014);
-  const blurbLines = wrapText(blurb, width >= 2000 ? 72 : 58);
-  const blurbStartY = Math.round(height * 0.58);
-  const lineGap = Math.round(bodySize * 1.45);
-
-  const blurbTspans = blurbLines
+const draw = ({ role, focus, results }, photo) => `
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">
+  <defs><clipPath id="round"><circle cx="972" cy="212" r="146"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="#02070a"/>
+  <rect y="424" width="${W}" height="${H - 424}" fill="#0b1116"/>
+  <rect y="423" width="${W}" height="1" fill="#26323b"/>
+  <rect width="10" height="${H}" fill="#0297de"/>
+  <rect x="10" width="4" height="${H}" fill="#fc734d"/>
+  <image x="826" y="66" width="292" height="292" clip-path="url(#round)" xlink:href="data:image/jpeg;base64,${photo}"/>
+  <circle cx="972" cy="212" r="150" fill="none" stroke="#0297de" stroke-width="5"/>
+  ${text(72, 112, 28, 500, '#a3adb5', 'oelbourki.com')}
+  ${text(68, 212, 80, 600, '#f0f0f0', 'Otmane El Bourki')}
+  ${text(72, 284, 48, 600, '#3db4f0', role)}
+  ${text(72, 346, 36, 400, '#c9d1d6', focus)}
+  ${results
     .map(
-      (line, i) =>
-        `<tspan x="${pad}" dy="${i === 0 ? 0 : lineGap}">${escapeXml(line)}</tspan>`,
+      ([value, label], i) =>
+        text(columns[i], 524, 64, 600, '#3db4f0', value) +
+        text(columns[i], 572, 26, 400, '#c9d1d6', label),
     )
-    .join('');
-
-  const barW = Math.round(width * 0.008);
-  const orangeBarW = Math.max(3, Math.round(width * 0.003));
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#02070a"/>
-      <stop offset="55%" stop-color="#0b1116"/>
-      <stop offset="100%" stop-color="#0f161c"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="15%" r="45%">
-      <stop offset="0%" stop-color="#0297de" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#fc734d" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0297de" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="${width}" height="${height}" fill="url(#bg)"/>
-  <rect width="${width}" height="${height}" fill="url(#glow)"/>
-  <rect x="0" y="0" width="${barW}" height="${height}" fill="#0297de"/>
-  <rect x="${barW}" y="0" width="${orangeBarW}" height="${height}" fill="#fc734d"/>
-
-  <text x="${pad}" y="${Math.round(height * 0.18)}" fill="#0297de" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${labelSize}" letter-spacing="0.12em">OELBOURKI.COM</text>
-
-  <text x="${pad}" y="${Math.round(height * 0.34)}" fill="#f0f0f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="${nameSize}" font-weight="700">${escapeXml(nameLine)}</text>
-
-  <text x="${pad}" y="${Math.round(height * 0.44)}" fill="#3db4f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="${roleSize}" font-weight="500">${escapeXml(roleLine)}</text>
-
-  <text x="${pad}" y="${blurbStartY}" fill="#a3a3a3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="${bodySize}">${blurbTspans}</text>
-
-  <text x="${pad}" y="${height - pad}" fill="#6e6e6e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${labelSize}">Paris / Île-de-France</text>
+    .join('\n  ')}
 </svg>`;
-}
 
-async function writePng(svg, outPath, width, height) {
-  await sharp(Buffer.from(svg))
-    .resize(width, height)
-    .png({ compressionLevel: 9 })
-    .toFile(outPath);
-  console.log(`Wrote ${path.relative(root, outPath)} (${width}×${height})`);
-}
+const main = async () => {
+  const photo = (
+    await sharp(path.join(root, 'src/images/me-headshot.jpg'))
+      .rotate()
+      .resize(584, 584)
+      .jpeg({ quality: 92 })
+      .toBuffer()
+  ).toString('base64');
 
-async function main() {
-  const outDir = path.join(root, 'static');
-  fs.mkdirSync(outDir, { recursive: true });
-
-  const svg1x = buildSvg(1200, 630);
-  const svg2x = buildSvg(2400, 1260);
-
-  // Keep SVG source for inspection / design tweaks
-  fs.writeFileSync(path.join(outDir, 'og.svg'), svg1x, 'utf8');
-
-  await writePng(svg1x, path.join(outDir, 'og.png'), 1200, 630);
-  await writePng(svg2x, path.join(outDir, 'og@2x.png'), 2400, 1260);
-}
+  for (const [lang, copy] of Object.entries(versions)) {
+    const file = path.join(root, 'static', `share-${lang}.jpg`);
+    await sharp(Buffer.from(draw(copy, photo)))
+      .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
+      .toFile(file);
+    console.log(path.relative(root, file), `${Math.round(fs.statSync(file).size / 1024)} KB`);
+  }
+};
 
 main().catch(err => {
   console.error(err);

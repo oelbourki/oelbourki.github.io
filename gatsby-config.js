@@ -7,7 +7,7 @@ module.exports = {
     description:
       'AI Engineer (ingénieur IA confirmé) specializing in production LLM systems, RAG/GraphRAG, agentic AI, inference optimization, and cloud MLOps — intelligence artificielle, Île-de-France · Rabat, Morocco.',
     siteUrl: 'https://oelbourki.com', // No trailing slash allowed!
-    image: '/og.png', // Path to your image you placed in the 'static' folder
+    image: '/share-en.jpg', // Path to your image you placed in the 'static' folder
     twitterUsername: '@oelbourki',
   },
   plugins: [
