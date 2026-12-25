@@ -9,6 +9,11 @@ import { usePrefersReducedMotion } from '@hooks';
 const StyledJobsSection = styled.section`
   max-width: 1100px;
 
+  .subheading {
+    margin: 40px 0 18px;
+    font-size: var(--fz-xxl);
+  }
+
   ol {
     ${({ theme }) => theme.mixins.resetList};
     position: relative;
@@ -44,7 +49,7 @@ const Job = styled.li`
     background: var(--bg-primary);
   }
 
-  &:first-child:before {
+  &.current:before {
     background: var(--accent);
   }
 
@@ -108,6 +113,13 @@ const Job = styled.li`
     text-underline-offset: 3px;
   }
 
+  ul a {
+    color: var(--accent-bright);
+    display: inline;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   ul {
     ${({ theme }) => theme.mixins.fancyList};
     margin-top: 10px;
@@ -146,6 +158,7 @@ const Jobs = () => {
           frontmatter {
             title
             company
+            group
             range
             summary
             result
@@ -176,45 +189,54 @@ const Jobs = () => {
     sr.reveal(revealContainer.current, srConfig(200, 0.05));
   }, []);
 
+  const all = data.jobs.nodes;
+
+  const timeline = entries => (
+    <ol>
+      {entries.map(({ frontmatter, html }) => {
+        const { company } = frontmatter;
+        const { title, range, summary, result, context } = t(frontmatter, frontmatter.fr);
+        return (
+          <Job key={company} className={company === 'ALTEN' ? 'current' : undefined}>
+            <div>
+              <h3>
+                {title}{' '}
+                <span>@ {company === 'Independent' ? t(company, 'Indépendant') : company}</span>
+              </h3>
+              <p className="range">{range}</p>
+              <p className="summary">{summary}</p>
+            </div>
+            {result && (
+              <p className="result">
+                <strong>{result}</strong>
+                {context}
+              </p>
+            )}
+            <details>
+              <summary>{t('Details', 'Détails')}</summary>
+              {t(
+                <div dangerouslySetInnerHTML={{ __html: html }} />,
+                <ul>
+                  {frontmatter.fr.details.map(item => (
+                    <li key={item} dangerouslySetInnerHTML={{ __html: item }} />
+                  ))}
+                </ul>,
+              )}
+            </details>
+          </Job>
+        );
+      })}
+    </ol>
+  );
+
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
       <h2 className="numbered-heading">{t('Where I’ve Worked', 'Expérience')}</h2>
 
-      <ol>
-        {data.jobs.nodes.map(({ frontmatter, html }) => {
-          const { company } = frontmatter;
-          const { title, range, summary, result, context } = t(frontmatter, frontmatter.fr);
-          return (
-            <Job key={company}>
-              <div>
-                <h3>
-                  {title}{' '}
-                  <span>@ {company === 'Independent' ? t(company, 'Indépendant') : company}</span>
-                </h3>
-                <p className="range">{range}</p>
-                <p className="summary">{summary}</p>
-              </div>
-              {result && (
-                <p className="result">
-                  <strong>{result}</strong>
-                  {context}
-                </p>
-              )}
-              <details>
-                <summary>{t('Details', 'Détails')}</summary>
-                {t(
-                  <div dangerouslySetInnerHTML={{ __html: html }} />,
-                  <ul>
-                    {frontmatter.fr.details.map(item => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>,
-                )}
-              </details>
-            </Job>
-          );
-        })}
-      </ol>
+      {timeline(all.filter(({ frontmatter }) => !frontmatter.group))}
+
+      <h3 className="subheading">{t('Education and leadership', 'Formation et engagement')}</h3>
+      {timeline(all.filter(({ frontmatter }) => frontmatter.group))}
     </StyledJobsSection>
   );
 };

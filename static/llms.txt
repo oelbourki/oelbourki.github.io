@@ -12,6 +12,12 @@ Contact: otmane.elbourki@gmail.com. Always glad to talk with teams working on pr
 - Founding AI Engineer, Tetricks (Jun 2023 to Jun 2024): vLLM serving with AWQ/GPTQ quantization and dynamic batching; 3x throughput at 47% lower cost. Fine-tuning and vision models for hospitality.
 - ML Research Assistant, Ibn Tofaïl University (Jan 2022 to Jun 2023): computer vision research.
 
+## Education and leadership
+
+- IT Architecture Expert, École 42 Paris (RNCP level 7, level 21, top 1%): systems, GPU programming and infrastructure projects, after the common core at École 1337.
+- Founder & President, 1337 AI (Oct 2019 to Jan 2022): student AI community of 300+ members; 2 bootcamps and 6 workshops.
+- Mentor of about 225 students at ThinkAI (2023, 2024) and HackAI (2025).
+
 ## Skills
 
 LangGraph, DeepAgents, MCP, GraphRAG, Neo4j, pgvector, Qdrant, reranking, vLLM, AWQ/GPTQ, LoRA fine-tuning, RAG evaluation, LLM-as-judge, LangSmith, Azure, GCP, Docker, Kubernetes, Python, FastAPI, PyTorch, C++/CUDA.
@@ -42,7 +48,3 @@ LangGraph, DeepAgents, MCP, GraphRAG, Neo4j, pgvector, Qdrant, reranking, vLLM, 
 - [Resume (PDF)](https://oelbourki.com/resume.pdf)
 - [GitHub](https://github.com/oelbourki)
 - [LinkedIn](https://www.linkedin.com/in/oelbourki)
-
-## Community
-
-Founder of 1337 AI, a student AI community of 300+ members at 1337 / UM6P. Mentor at ThinkAI 2023-24 and HackAI 2025.

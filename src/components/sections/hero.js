@@ -125,6 +125,17 @@ const HeroDesc = styled.p`
   }
 `;
 
+const KeyTools = styled.p`
+  && {
+    margin-top: 18px;
+  }
+
+  color: var(--accent-bright);
+  font-size: var(--fz-xs);
+  font-weight: 500;
+  line-height: 1.6;
+`;
+
 const CtaRow = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -297,6 +308,7 @@ const Hero = () => {
             </>,
           )}
         </HeroDesc>
+        <KeyTools>LangGraph · GraphRAG · vLLM · Python · Azure</KeyTools>
         <CtaRow>
           <BtnPrimary href="#projects">{t('View projects', 'Voir les projets')}</BtnPrimary>
           <BtnOutline href="mailto:otmane.elbourki@gmail.com">

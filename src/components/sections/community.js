@@ -395,8 +395,8 @@ const Community = () => {
         <ul className="bullets">
           <li>
             {t(
-              'Ran 2 bootcamps and 6 workshops on Python, machine learning and generative AI.',
-              'Animation de 2 bootcamps et 6 ateliers : Python, machine learning et IA générative.',
+              'Ran 2 bootcamps and 6 workshops on Python, machine learning and deep learning.',
+              'Animation de 2 bootcamps et 6 ateliers : Python, machine learning et deep learning.',
             )}
           </li>
           <li>
