@@ -11,11 +11,13 @@ const StyledAboutSection = styled.section`
 
   .inner {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    grid-gap: 50px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-gap: 72px;
+    padding-right: 14px;
 
     @media (max-width: 768px) {
       display: block;
+      padding-right: 0;
     }
   }
 `;
@@ -29,7 +31,7 @@ const Facts = styled.dl`
 
   div {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-columns: 170px minmax(0, 1fr);
     gap: 2px 20px;
     padding: 10px 0;
     border-top: 0.5px solid var(--bg-border);
@@ -53,7 +55,7 @@ const Facts = styled.dl`
 
 const SkillsHeading = styled.h3`
   margin: 0 0 14px;
-  font-size: var(--fz-md);
+  font-size: var(--fz-xl);
   font-weight: 600;
   color: var(--text-primary);
 `;
@@ -78,7 +80,7 @@ const SkillGroup = styled.div`
 
 const GroupTitle = styled.h4`
   margin: 0 0 6px;
-  font-size: 12px;
+  font-size: var(--fz-xxs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -99,7 +101,7 @@ const SkillLine = styled.p`
 `;
 
 const SkillsBlock = styled.div`
-  margin-top: 2rem;
+  margin-top: 44px;
   width: 100%;
 `;
 
@@ -108,7 +110,7 @@ const StyledPic = styled.div`
   max-width: 300px;
 
   @media (max-width: 768px) {
-    margin: 50px auto 0;
+    margin: 36px auto 0;
     width: 70%;
   }
 
@@ -182,11 +184,7 @@ const skillCategories = [
     id: 'llm-eng',
     label: 'LLM Engineering',
     fr: 'Ingénierie LLM',
-    skills: [
-      { name: 'vLLM', highlight: true },
-      { name: 'AWQ/GPTQ' },
-      { name: 'Fine-tuning (LoRA)' },
-    ],
+    skills: [{ name: 'vLLM', highlight: true }, { name: 'AWQ/GPTQ' }, { name: 'LoRA fine‑tuning' }],
   },
   {
     id: 'evaluation',
@@ -194,7 +192,7 @@ const skillCategories = [
     fr: 'Évaluation et suivi',
     skills: [
       { name: 'RAG evaluation', fr: 'Évaluation RAG', highlight: true },
-      { name: 'LLM-as-Judge' },
+      { name: 'LLM‑as‑Judge' },
       { name: 'LangSmith' },
     ],
   },
@@ -229,7 +227,7 @@ const SkillTokens = ({ skills }) => {
     <>
       {skills.map((s, i) => (
         <React.Fragment key={s.name}>
-          {i > 0 && ' · '}
+          {i > 0 && '\u00a0· '}
           {s.highlight ? <strong>{t(s.name, s.fr || s.name)}</strong> : s.name}
         </React.Fragment>
       ))}

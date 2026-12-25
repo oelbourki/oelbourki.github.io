@@ -35,7 +35,7 @@ const photos = [
     src: '/community/thinkai-2024-mentor.jpg',
     alt: 'Otmane El Bourki as ThinkAI 2024 mentor with mentor badge',
     caption: 'ThinkAI 2024 · Mentor',
-    position: 'center 12%',
+    position: 'center 30%',
   },
   {
     src: '/community/hackai-2025-mentor-backdrop.jpg',
@@ -260,7 +260,7 @@ const LightboxControl = styled.button`
     transform: none;
     width: 36px;
     height: 36px;
-    font-size: 18px;
+    font-size: var(--fz-lg);
   }
 
   @media (max-width: 900px) {
@@ -395,8 +395,8 @@ const Community = () => {
         <ul className="bullets">
           <li>
             {t(
-              'Founded & scaled 1337 AI as President; 2 bootcamps + 6 workshops (Python, ML, generative AI).',
-              'Création et développement de 1337 AI en tant que président : 2 bootcamps et 6 ateliers (Python, ML, IA générative).',
+              'Ran 2 bootcamps and 6 workshops on Python, machine learning and generative AI.',
+              'Animation de 2 bootcamps et 6 ateliers : Python, machine learning et IA générative.',
             )}
           </li>
           <li>

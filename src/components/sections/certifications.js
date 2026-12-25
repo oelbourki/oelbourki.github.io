@@ -10,8 +10,7 @@ const StyledCertifications = styled.section`
 
   .more-button {
     ${({ theme }) => theme.mixins.button};
-    margin: 40px auto 0;
-    display: block;
+    margin-top: 24px;
   }
 `;
 
@@ -46,15 +45,15 @@ const CertCard = styled.a`
 `;
 
 const CertLogo = styled.div`
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border-radius: 6px;
   background: var(--bg-primary);
   border: 0.5px solid var(--bg-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--fz-xxs);
   font-weight: 700;
   color: var(--accent-bright);
   font-family: var(--font-mono);
@@ -62,14 +61,14 @@ const CertLogo = styled.div`
 `;
 
 const CertName = styled.div`
-  font-size: 14px;
+  font-size: var(--fz-md);
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.35;
 `;
 
 const CertSub = styled.div`
-  font-size: 12px;
+  font-size: var(--fz-xs);
   color: var(--text-secondary);
   margin-top: 2px;
   line-height: 1.4;
@@ -87,34 +86,40 @@ const primaryCerts = [
   {
     abbr: 'GCP',
     title: 'Google Cloud',
-    sub: 'AI Infrastructure Specialization · Jan 2026',
+    sub: 'AI Infrastructure Specialization',
+    date: 'Jan 2026',
     url: coursera('XKGGNMQVK2RK'),
   },
   {
     abbr: 'JHU',
     title: 'Johns Hopkins',
-    sub: 'Concurrent Programming with GPUs · Jan 2026',
+    sub: 'Concurrent Programming with GPUs',
+    date: 'Jan 2026',
     url: coursera('N0MT16TO76P9'),
   },
   {
     abbr: 'LG',
     title: 'LangChain',
-    sub: 'Introduction to LangGraph · May 2025',
+    sub: 'Introduction to LangGraph',
+    date: 'May 2025',
   },
   {
     abbr: 'RT',
     title: 'DeepLearning.AI',
-    sub: 'Red Teaming LLM Applications · Jan 2025',
+    sub: 'Red Teaming LLM Applications',
+    date: 'Jan 2025',
   },
   {
     abbr: 'RAG',
     title: 'DeepLearning.AI',
-    sub: 'Building & Evaluating Advanced RAG · Dec 2024',
+    sub: 'Building & Evaluating Advanced RAG',
+    date: 'Dec 2024',
   },
   {
     abbr: 'ECC',
     title: 'École Centrale Casablanca',
-    sub: 'Winter School: Generative AI, with École Polytechnique · Mar 2024',
+    sub: 'Winter School: Generative AI, with École Polytechnique',
+    date: 'Mar 2024',
     url: '/winter_school.pdf',
   },
 ];
@@ -127,56 +132,66 @@ const moreCerts = [
   {
     abbr: 'FT',
     title: 'DeepLearning.AI',
-    sub: 'Finetuning LLMs with Lamini · Dec 2024',
+    sub: 'Finetuning LLMs with Lamini',
+    date: 'Dec 2024',
   },
   {
     abbr: 'Q',
     title: 'DeepLearning.AI',
-    sub: 'Quantization Fundamentals (Hugging Face) · Dec 2024',
+    sub: 'Quantization Fundamentals (Hugging Face)',
+    date: 'Dec 2024',
   },
   {
     abbr: 'VD',
     title: 'DeepLearning.AI',
-    sub: 'Vector Databases with Weaviate · Dec 2024',
+    sub: 'Vector Databases with Weaviate',
+    date: 'Dec 2024',
   },
   {
     abbr: 'OPS',
     title: 'DeepLearning.AI',
-    sub: 'LLMOps with Google Cloud · Dec 2024',
+    sub: 'LLMOps with Google Cloud',
+    date: 'Dec 2024',
   },
   {
     abbr: 'AWS',
     title: 'Amazon Web Services',
-    sub: 'Practical Data Science Specialization · Apr 2022',
+    sub: 'Practical Data Science Specialization',
+    date: 'Apr 2022',
     url: coursera('C64Y5NJLJ9H5'),
   },
   {
     abbr: 'IN',
     title: 'Inria',
-    sub: 'Machine Learning in Python with scikit-learn · Jul 2021',
+    sub: 'Machine Learning in Python with scikit-learn',
+    date: 'Jul 2021',
   },
   {
     abbr: 'ICL',
     title: 'Imperial College London',
-    sub: 'Mathematics for Machine Learning · Apr 2021',
+    sub: 'Mathematics for Machine Learning',
+    date: 'Apr 2021',
     url: coursera('5HEB8G2528E5'),
   },
   {
     abbr: 'TF',
     title: 'DeepLearning.AI',
-    sub: 'TensorFlow Developer Specialization · Oct 2020',
+    sub: 'TensorFlow Developer Specialization',
+    date: 'Oct 2020',
     url: coursera('R4UC8W9DEEVD'),
   },
   {
     abbr: 'DL',
     title: 'DeepLearning.AI',
-    sub: 'Deep Learning Specialization · Oct 2020',
+    sub: 'Deep Learning Specialization',
+    date: 'Oct 2020',
     url: coursera('P3QREUFEN7PX'),
   },
   {
     abbr: 'TFD',
     title: 'DeepLearning.AI',
-    sub: 'TensorFlow: Data and Deployment · Oct 2020',
+    sub: 'TensorFlow: Data and Deployment',
+    date: 'Oct 2020',
     url: coursera('NP2QHYV4NNC2'),
   },
 ];
@@ -211,6 +226,7 @@ const Certifications = () => {
             <CertMeta>
               <CertName>{cert.title}</CertName>
               <CertSub>{cert.sub}</CertSub>
+              <CertSub as="time">{cert.date}</CertSub>
             </CertMeta>
           </CertCard>
         ))}

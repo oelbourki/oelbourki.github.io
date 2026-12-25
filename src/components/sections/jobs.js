@@ -20,9 +20,9 @@ const Job = styled.li`
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
-  gap: 8px 32px;
+  gap: 6px 32px;
   margin-left: 28px;
-  padding: 20px 24px;
+  padding: 22px 24px 16px;
   border: 0.5px solid var(--bg-border);
   border-radius: 10px;
   background: var(--bg-elevated);
@@ -35,7 +35,7 @@ const Job = styled.li`
   &:before {
     content: '';
     position: absolute;
-    top: 27px;
+    top: 28px;
     left: -36px;
     width: 12px;
     height: 12px;
@@ -72,7 +72,7 @@ const Job = styled.li`
   }
 
   .result {
-    align-self: center;
+    align-self: start;
     margin: 0;
     padding-left: 20px;
     border-left: 0.5px solid var(--bg-border);
@@ -83,7 +83,7 @@ const Job = styled.li`
     strong {
       display: block;
       margin-bottom: 2px;
-      color: var(--text-primary);
+      color: var(--accent-bright);
       font-size: var(--fz-xl);
       font-weight: 600;
       letter-spacing: -0.02em;

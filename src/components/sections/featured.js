@@ -78,11 +78,6 @@ const StyledProject = styled.li`
         margin: 0 8px 8px 0;
       }
     }
-    .project-links {
-      justify-content: flex-start;
-      margin-left: -10px;
-      margin-right: 0;
-    }
     .project-image {
       grid-column: 1 / 7;
 
@@ -129,7 +124,7 @@ const StyledProject = styled.li`
     margin: 0;
     color: var(--text-secondary);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fz-xxs);
     font-weight: 400;
     border: 0.5px solid var(--bg-border);
     padding: 3px 9px;
@@ -138,7 +133,7 @@ const StyledProject = styled.li`
 
   .project-title {
     color: var(--lightest-slate);
-    font-size: clamp(24px, 5vw, 28px);
+    font-size: var(--fz-xxl);
 
     a {
       transition: color 0.2s;
@@ -150,7 +145,7 @@ const StyledProject = styled.li`
     }
 
     @media (min-width: 768px) {
-      margin: 0 0 20px;
+      margin: 0 0 12px;
     }
 
     @media (max-width: 768px) {
@@ -179,33 +174,9 @@ const StyledProject = styled.li`
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
-    position: relative;
-    z-index: 2;
-    padding: 16px 18px;
-    border-radius: 8px;
-    background-color: var(--bg-elevated);
-    border: 0.5px solid var(--bg-border);
     color: var(--light-slate);
-    font-size: var(--fz-sm);
-    line-height: 1.55;
-    text-align: left;
-    transition: border-color 0.2s;
-
-    &:hover {
-      border-color: var(--accent-border);
-    }
-
-    @media (max-width: 768px) {
-      padding: 0;
-      background-color: transparent;
-      box-shadow: none;
-      border: none;
-
-      &:hover {
-        box-shadow: none;
-      }
-    }
+    font-size: var(--fz-md);
+    line-height: 1.65;
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
@@ -230,7 +201,7 @@ const StyledProject = styled.li`
       margin: 0 8px 8px 0;
       color: var(--accent-bright);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: var(--fz-xxs);
       white-space: nowrap;
       background: var(--accent-subtle);
       border: 0.5px solid var(--accent-border);
@@ -250,33 +221,25 @@ const StyledProject = styled.li`
 
   .project-links {
     display: flex;
-    align-items: center;
-    position: relative;
-    margin-top: 10px;
-    margin-left: -10px;
-    color: var(--lightest-slate);
-
-    a {
-      ${({ theme }) => theme.mixins.flexCenter};
-      padding: 10px;
-
-      &.external {
-        svg {
-          width: 22px;
-          height: 22px;
-          margin-top: -4px;
-        }
-      }
-
-      svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
 
     .cta {
       ${({ theme }) => theme.mixins.smallButton};
-      margin: 10px;
+    }
+
+    .code,
+    .external {
+      ${({ theme }) => theme.mixins.outlineNeutral};
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    svg {
+      width: 17px;
+      height: 17px;
     }
   }
 
@@ -288,9 +251,9 @@ const StyledProject = styled.li`
     z-index: 1;
     border-radius: var(--border-radius);
     overflow: hidden;
-    border: 1.5px solid var(--bg-border);
+    border: 1px solid var(--bg-border);
     transition: border-color 0.25s;
-    min-height: 280px;
+    aspect-ratio: 16 / 9;
 
     &:hover {
       border-color: var(--accent-border);
@@ -304,14 +267,9 @@ const StyledProject = styled.li`
       overflow: hidden;
     }
 
-    @media (max-width: 1080px) {
-      min-height: 240px;
-    }
-
     @media (max-width: 768px) {
       grid-column: 1 / -1;
       grid-row: 1;
-      min-height: 0;
       border: 0;
       border-radius: 0;
       box-shadow: none;
@@ -320,7 +278,6 @@ const StyledProject = styled.li`
     a {
       width: 100%;
       height: 100%;
-      min-height: inherit;
       border-radius: var(--border-radius);
       vertical-align: middle;
       display: block;
@@ -335,14 +292,15 @@ const StyledProject = styled.li`
     .img {
       border-radius: var(--border-radius);
       object-fit: cover;
+      object-position: top;
       width: 100%;
       height: 100%;
-      min-height: inherit;
 
       @media (max-width: 768px) {
         object-fit: cover;
+        object-position: top;
         width: 100%;
-        height: auto;
+        height: 100%;
       }
     }
   }
@@ -462,8 +420,9 @@ const Featured = () => {
                         </a>
                       )}
                       {github && (
-                        <a href={github} aria-label="GitHub Link">
+                        <a href={github} className="code">
                           <Icon name="GitHub" />
+                          {t('Code', 'Code source')}
                         </a>
                       )}
                       {external && !cta && (
@@ -479,7 +438,12 @@ const Featured = () => {
                   <div className="project-image">
                     <a href={external || github || cta || coverUrl || '#'}>
                       {image ? (
-                        <GatsbyImage image={image} alt={title} className="img" />
+                        <GatsbyImage
+                          image={image}
+                          alt={title}
+                          className="img"
+                          objectPosition="50% 0%"
+                        />
                       ) : (
                         <img src={coverUrl} alt={title} className="img" />
                       )}

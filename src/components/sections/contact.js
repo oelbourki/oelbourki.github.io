@@ -8,11 +8,11 @@ import { usePrefersReducedMotion } from '@hooks';
 
 const StyledContactSection = styled.section`
   max-width: 600px;
-  margin: 0 auto 100px;
+  margin: 0 auto 40px;
   text-align: center;
 
   @media (max-width: 768px) {
-    margin: 0 auto 50px;
+    margin: 0 auto 24px;
   }
 
   .overline {
@@ -34,11 +34,14 @@ const StyledContactSection = styled.section`
   }
 
   .title {
-    font-size: clamp(40px, 5vw, 60px);
+    font-size: clamp(32px, 4.4vw, 46px);
+    margin-bottom: 18px;
+    text-wrap: balance;
     color: var(--text-primary);
   }
 
   .body {
+    text-wrap: balance;
     color: var(--text-secondary);
     line-height: 1.7;
     font-size: var(--fz-md);
@@ -46,7 +49,7 @@ const StyledContactSection = styled.section`
 
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 36px;
+    margin-top: 28px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

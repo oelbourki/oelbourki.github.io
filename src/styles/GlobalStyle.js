@@ -149,12 +149,12 @@ const GlobalStyle = createGlobalStyle`
 
   section {
     margin: 0 auto;
-    padding: 72px 0;
+    padding: 64px 0;
     max-width: 1100px;
     width: 100%;
 
     @media (max-width: 768px) {
-      padding: 60px 0;
+      padding: 52px 0;
     }
 
     @media (max-width: 480px) {
@@ -189,7 +189,7 @@ const GlobalStyle = createGlobalStyle`
     display: flex;
     align-items: center;
     position: relative;
-    margin: 10px 0 40px;
+    margin: 0 0 32px;
     width: 100%;
     scroll-margin-top: calc(var(--nav-scroll-height) + 24px);
     font-size: clamp(26px, 5vw, var(--fz-heading));
@@ -298,6 +298,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   p {
+    text-wrap: pretty;
     margin: 0 0 15px 0;
 
     &:last-child,

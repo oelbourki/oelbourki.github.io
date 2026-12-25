@@ -9,20 +9,26 @@ import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledProjectsSection = styled.section`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  /* A continuation of the projects above, not a new chapter. */
+  && {
+    padding-top: 0;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+  }
 
   h2 {
-    font-size: clamp(24px, 5vw, var(--fz-heading));
+    margin: 0;
+    font-size: var(--fz-xxl);
   }
 
   .archive-link {
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    &:after {
-      bottom: 0.1em;
-    }
+    font-size: var(--fz-md);
   }
 
   .projects-grid {
@@ -31,7 +37,7 @@ const StyledProjectsSection = styled.section`
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     grid-gap: 15px;
     position: relative;
-    margin-top: 50px;
+    margin-top: 20px;
     width: 100%;
 
     @media (max-width: 1080px) {
@@ -40,13 +46,12 @@ const StyledProjectsSection = styled.section`
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr;
-      margin-top: 36px;
     }
   }
 
   .more-button {
     ${({ theme }) => theme.mixins.button};
-    margin: 80px auto 0;
+    margin: 32px 0 0;
   }
 `;
 
@@ -131,7 +136,7 @@ const StyledProject = styled.li`
     display: inline-block;
     color: var(--accent-bright);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fz-xxs);
     border: 0.5px solid var(--accent-border);
     background: var(--accent-subtle);
     padding: 3px 9px;
@@ -141,7 +146,7 @@ const StyledProject = styled.li`
   .project-title {
     margin: 0 0 10px;
     color: var(--lightest-slate);
-    font-size: clamp(18px, 2.5vw, 22px);
+    font-size: var(--fz-xl);
     line-height: 1.3;
 
     a {
@@ -181,7 +186,7 @@ const StyledProject = styled.li`
 
     li {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: var(--fz-xxs);
       line-height: 1.75;
       color: var(--accent-bright);
 
@@ -316,11 +321,12 @@ const Projects = () => {
 
   return (
     <StyledProjectsSection>
-      <h2 ref={revealTitle}>{t('Other Projects', 'Autres projets')}</h2>
-
-      <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
-        {t('view the archive', 'voir toutes les archives')}
-      </Link>
+      <div className="heading">
+        <h2 ref={revealTitle}>{t('Other Projects', 'Autres projets')}</h2>
+        <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
+          {t('All projects', 'Tous les projets')}
+        </Link>
+      </div>
 
       <ul className="projects-grid">
         {prefersReducedMotion ? (

@@ -1,22 +1,28 @@
 import { css } from 'styled-components';
 
 const button = css`
-  color: var(--green);
-  background-color: transparent;
-  border: 1px solid var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--accent-border);
   border-radius: var(--border-radius);
+  background: transparent;
+  color: var(--accent-bright);
+  font-family: var(--font-sans);
   font-size: var(--fz-xs);
-  font-family: var(--font-mono);
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
-  padding: 1.25rem 1.75rem;
-  transition: var(--transition);
+  transition: border-color 0.2s, background 0.2s;
 
   &:hover,
   &:focus-visible {
-    outline: none;
-    box-shadow: 4px 4px 0 0 var(--green);
-    transform: translate(-5px, -5px);
+    border-color: var(--accent-bright);
+    background: var(--accent-subtle);
+    color: var(--accent-bright);
   }
   &:after {
     display: none !important;
@@ -54,18 +60,18 @@ const mixins = {
   inlineLink: css`
     display: inline-block;
     position: relative;
-    color: var(--green);
+    color: var(--accent-bright);
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      color: var(--green);
+      color: var(--accent-bright);
       outline: 0;
       &:after {
         width: 100%;
       }
       & > * {
-        color: var(--green) !important;
+        color: var(--accent-bright) !important;
         transition: var(--transition);
       }
     }
@@ -76,7 +82,7 @@ const mixins = {
       height: 1px;
       position: relative;
       bottom: 0.37em;
-      background-color: var(--green);
+      background-color: var(--accent-bright);
       opacity: 0.5;
       @media (prefers-reduced-motion: no-preference) {
         transition: var(--transition);
@@ -87,22 +93,28 @@ const mixins = {
   button,
 
   smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid var(--accent-border);
     border-radius: var(--border-radius);
-    padding: 0.75rem 1rem;
+    background: transparent;
+    color: var(--accent-bright);
+    font-family: var(--font-sans);
     font-size: var(--fz-xs);
-    font-family: var(--font-mono);
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
-    transition: var(--transition);
+    transition: border-color 0.2s, background 0.2s;
 
     &:hover,
     &:focus-visible {
-      outline: none;
-      box-shadow: 3px 3px 0 0 var(--green);
-      transform: translate(-4px, -4px);
+      border-color: var(--accent-bright);
+      background: var(--accent-subtle);
+      color: var(--accent-bright);
     }
     &:after {
       display: none !important;
@@ -115,8 +127,13 @@ const mixins = {
     opacity: 1;
     border: none;
     border-radius: var(--border-radius);
-    padding: 10px 22px;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: var(--fz-xs);
     font-family: var(--font-sans);
     font-weight: 600;
     line-height: 1;
@@ -145,10 +162,12 @@ const mixins = {
     color: var(--text-secondary);
     border: 0.5px solid var(--bg-border);
     border-radius: var(--border-radius);
-    padding: 10px 22px;
-    font-size: 13px;
+    justify-content: center;
+    padding: 0 18px;
+    min-height: 42px;
+    font-size: var(--fz-xs);
     font-family: var(--font-sans);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s;

@@ -48,16 +48,17 @@ const variables = css`
       system-ui, sans-serif;
     --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
 
-    --fz-xxs: 12px;
+    /* Type scale: labels, small text, body, lead, card title, project title, section title */
+    --fz-xxs: 13px;
     --fz-xs: 14px;
-    --fz-sm: 15px;
+    --fz-sm: 16px;
     --fz-md: 16px;
     --fz-lg: 18px;
     --fz-xl: 20px;
-    --fz-xxl: 22px;
+    --fz-xxl: 24px;
     --fz-heading: 32px;
 
-    --border-radius: 6px;
+    --border-radius: 8px;
     --nav-height: 84px;
     --nav-scroll-height: 70px;
 

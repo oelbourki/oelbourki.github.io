@@ -84,7 +84,7 @@ const Identity = styled.div`
 
 const HeroMeta = styled.p`
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: var(--fz-xxs);
   line-height: 1.4;
   color: var(--text-secondary);
   font-family: var(--font-mono);
@@ -106,7 +106,7 @@ const HeroName = styled.h1`
 
 const HeroRole = styled.p`
   margin: 0;
-  font-size: clamp(17px, 2.2vw, 21px);
+  font-size: clamp(18px, 2.2vw, 20px);
   font-weight: 500;
   line-height: 1.35;
   color: var(--accent-bright);
@@ -123,27 +123,28 @@ const HeroDesc = styled.p`
     color: var(--text-primary);
     font-weight: 600;
   }
-
-  @media (max-width: 480px) {
-    font-size: var(--fz-sm);
-  }
 `;
 
 const CtaRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 12px;
   margin-top: 28px;
 
+  /* Phones: main action on its own row, the two others share the next. */
   @media (max-width: 480px) {
-    margin-top: 24px;
+    a {
+      flex: 1 1 40%;
+    }
+
+    a:first-child {
+      flex-basis: 100%;
+    }
   }
 `;
 
 const BtnPrimary = styled.a`
   ${({ theme }) => theme.mixins.bigButton};
-  min-height: 40px;
   display: inline-flex;
   align-items: center;
   color: #02070a !important;
@@ -165,7 +166,6 @@ const BtnPrimary = styled.a`
 
 const BtnOutline = styled.a`
   ${({ theme }) => theme.mixins.outlineNeutral};
-  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -203,7 +203,7 @@ const FactRow = styled.div`
 `;
 
 const FactLabel = styled.div`
-  font-size: 12px;
+  font-size: var(--fz-xxs);
   color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -212,7 +212,7 @@ const FactLabel = styled.div`
 `;
 
 const FactValue = styled.div`
-  font-size: 14px;
+  font-size: var(--fz-xs);
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.45;
@@ -243,7 +243,7 @@ const Results = styled.dl`
   dd {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--fz-xs);
     line-height: 1.4;
   }
 `;
@@ -342,9 +342,7 @@ const Hero = () => {
             </div>
             <div>
               <dt>30 min</dt>
-              <dd>
-                {t('for reports that took half a day', 'par rapport, contre une demi-journée')}
-              </dd>
+              <dd>{t('per report, was half a day', 'par rapport, au lieu d’une demi-journée')}</dd>
             </div>
           </Results>
         </FactRow>
