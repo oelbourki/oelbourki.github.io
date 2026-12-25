@@ -130,6 +130,8 @@ const KeyTools = styled.p`
     margin-top: 18px;
   }
 
+  text-wrap: balance;
+
   color: var(--accent-bright);
   font-size: var(--fz-xs);
   font-weight: 500;
@@ -308,7 +310,12 @@ const Hero = () => {
             </>,
           )}
         </HeroDesc>
-        <KeyTools>LangGraph · GraphRAG · vLLM · Python · Azure</KeyTools>
+        <KeyTools>
+          {'Python · RAG & GraphRAG · LangGraph · vLLM · Azure · GCP · Docker'.replace(
+            / · /g,
+            '\u00a0· ',
+          )}
+        </KeyTools>
         <CtaRow>
           <BtnPrimary href="#projects">{t('View projects', 'Voir les projets')}</BtnPrimary>
           <BtnOutline href="mailto:otmane.elbourki@gmail.com">

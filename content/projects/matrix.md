@@ -1,18 +1,17 @@
 ---
 date: '2024-03-01'
 order: 6
-title: 'matrix'
+title: 'CUDA Matrix Engine'
 github: 'https://github.com/oelbourki/matrix'
 external: ''
 tech:
-  - Python
   - CUDA
-  - Linear Algebra
-  - NumPy
-  - High-Performance
-  - AI
+  - Python
+  - Linear algebra
 label: 'Open Source'
-showInProjects: false
+showInProjects: true
+fr:
+  body: "Bibliothèque d’algèbre linéaire qui effectue les opérations matricielles sur GPU."
 ---
 
-Built a Python/CUDA linear-algebra library for high-throughput vector and matrix ops aimed at AI and numerical workloads.
+A linear algebra library that runs matrix operations on the GPU.

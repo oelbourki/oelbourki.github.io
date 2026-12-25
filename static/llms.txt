@@ -20,7 +20,9 @@ Contact: otmane.elbourki@gmail.com. Always glad to talk with teams working on pr
 
 ## Skills
 
-LangGraph, DeepAgents, MCP, GraphRAG, Neo4j, pgvector, Qdrant, reranking, vLLM, AWQ/GPTQ, LoRA fine-tuning, RAG evaluation, LLM-as-judge, LangSmith, Azure, GCP, Docker, Kubernetes, Python, FastAPI, PyTorch, C++/CUDA.
+Main tools: Python, RAG and GraphRAG, LangGraph, vLLM, Azure, GCP, Docker.
+
+Also: DeepAgents, MCP, Neo4j, pgvector, Qdrant, reranking, AWQ/GPTQ, LoRA fine-tuning, RAG evaluation, LLM-as-judge, LangSmith, Kubernetes, FastAPI, PyTorch, C++/CUDA.
 
 ## Education and languages
 
@@ -32,7 +34,8 @@ LangGraph, DeepAgents, MCP, GraphRAG, Neo4j, pgvector, Qdrant, reranking, vLLM, 
 
 - [codibox](https://github.com/oelbourki/codibox): runs AI-written Python safely inside Docker; published on PyPI
 - [Real Estate AI Deep Agents](https://github.com/oelbourki/Real-Estate-AI-Deep-Agents): multi-agent property search and analysis
-- [Agentic Data Analyst](https://github.com/oelbourki/AgenticDataAnalyst): turns questions about data into Python and runs it
+- [Agentic Data Analyst](https://github.com/oelbourki/AgenticDataAnalyst): turns questions about a dataset into Python, runs it, and returns charts with an explanation
+- [CUDA Matrix Engine](https://github.com/oelbourki/matrix): linear algebra in Python and CUDA
 - [VoiceForge](https://github.com/oelbourki/VoiceForge): on-device voice cloning
 - [Sadeeq Al-Siha](https://github.com/oelbourki/Sadeeq-Al-Siha-Medical-Chatbot): medical question answering with cited sources
 

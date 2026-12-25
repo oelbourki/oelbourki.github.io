@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 date: '2025-01-01'
 title: 'Real Estate AI Deep Agents'
 cover: './cover.png'
