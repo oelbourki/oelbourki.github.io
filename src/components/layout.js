@@ -4,6 +4,7 @@ import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
 import { LangContext, isHomePath } from '@i18n';
+import { markHydrated } from '@hooks/usePrefersReducedMotion';
 
 // The intro logo plays once per visit, not every time the language changes.
 let introPlayed = false;
@@ -21,6 +22,7 @@ const Layout = ({ children, location, title, description, lang }) => {
 
   useEffect(() => {
     introPlayed = true;
+    markHydrated();
   }, []);
 
   // Sets target="_blank" rel="noopener noreferrer" on external links

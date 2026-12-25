@@ -90,12 +90,12 @@ const StyledSidebar = styled.aside`
   display: none;
 
   @media (max-width: ${MENU_BREAKPOINT}px) {
-    ${({ theme }) => theme.mixins.flexCenter};
+    display: flex;
     position: fixed;
     top: 0;
     bottom: 0;
     right: 0;
-    padding: max(80px, env(safe-area-inset-top, 0px) + 72px) 24px 40px;
+    padding: max(96px, env(safe-area-inset-top, 0px) + 88px) 24px 40px;
     width: min(75vw, 360px);
     height: 100vh;
     height: 100dvh;
@@ -116,7 +116,7 @@ const StyledSidebar = styled.aside`
       ${({ theme }) => theme.mixins.flexBetween};
       width: 100%;
       max-width: 280px;
-      margin: 0 auto;
+      margin: auto;
       flex-direction: column;
       justify-content: flex-start;
       gap: 28px;

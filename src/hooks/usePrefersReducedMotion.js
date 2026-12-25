@@ -4,14 +4,16 @@
 
 import { useState, useEffect } from 'react';
 const QUERY = '(prefers-reduced-motion: no-preference)';
-const isRenderingOnServer = typeof window === 'undefined';
 
-const getInitialState = () =>
-  // For our initial server render, we won't know if the user
-  // prefers reduced motion, but it doesn't matter. This value
-  // will be overwritten on the client, before any animations
-  // occur.
-  isRenderingOnServer ? true : !window.matchMedia(QUERY).matches;
+// The server renders without motion. The browser's first render has to match that
+// markup exactly, or React attaches elements to the wrong parents.
+let hydrated = false;
+export const markHydrated = () => {
+  hydrated = true;
+};
+
+const getInitialState = () => (hydrated ? !window.matchMedia(QUERY).matches : true);
+
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(getInitialState);
   useEffect(() => {
