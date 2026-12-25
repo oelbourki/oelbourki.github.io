@@ -10,20 +10,23 @@ import {
   Certifications,
   Featured,
   Projects,
+  Writing,
   Contact,
 } from '@components';
 
 const StyledMainContainer = styled.main`
+  counter-reset: section;
 `;
 
 const IndexPage = ({ location }) => (
   <Layout location={location}>
     <StyledMainContainer className="fillHeight">
       <Hero />
-      <About />
       <Jobs />
       <Featured />
       <Projects />
+      <Writing />
+      <About />
       <Community />
       <Certifications />
       <Contact />

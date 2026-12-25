@@ -26,30 +26,12 @@ module.exports = {
   ],
 
   navLinks: [
-    {
-      name: 'About',
-      url: '/#about',
-    },
-    {
-      name: 'Experience',
-      url: '/#jobs',
-    },
-    {
-      name: 'Work',
-      url: '/#projects',
-    },
-    {
-      name: 'Community',
-      url: '/#community',
-    },
-    {
-      name: 'Writing',
-      url: '/writing',
-    },
-    {
-      name: 'Contact',
-      url: '/#contact',
-    },
+    { name: 'Experience', url: '/#jobs' },
+    { name: 'Projects', url: '/#projects' },
+    { name: 'Writing', url: '/#writing' },
+    { name: 'About', url: '/#about' },
+    { name: 'Community', url: '/#community' },
+    { name: 'Contact', url: '/#contact' },
   ],
 
   colors: {

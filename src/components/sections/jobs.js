@@ -1,194 +1,132 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
-import { CSSTransition } from 'react-transition-group';
 import styled from 'styled-components';
 import { srConfig } from '@config';
-import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledJobsSection = styled.section`
   max-width: 1100px;
 
-  .inner {
-    display: flex;
-
-    @media (max-width: 600px) {
-      display: block;
-    }
-
-    // Prevent container from jumping
-    @media (min-width: 700px) {
-      min-height: 340px;
-    }
+  ol {
+    ${({ theme }) => theme.mixins.resetList};
+    position: relative;
+    border-left: 2px solid var(--bg-border);
   }
 `;
 
-const StyledTabList = styled.div`
+const Job = styled.li`
   position: relative;
-  z-index: 3;
-  width: max-content;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-
-  @media (max-width: 600px) {
-    display: flex;
-    overflow-x: auto;
-    width: calc(100% + 100px);
-    padding-left: 50px;
-    margin-left: -50px;
-    margin-bottom: 30px;
-  }
-  @media (max-width: 480px) {
-    width: calc(100% + 50px);
-    padding-left: 25px;
-    margin-left: -25px;
-  }
-
-  li {
-    &:first-of-type {
-      @media (max-width: 600px) {
-        margin-left: 50px;
-      }
-      @media (max-width: 480px) {
-        margin-left: 25px;
-      }
-    }
-    &:last-of-type {
-      @media (max-width: 600px) {
-        padding-right: 50px;
-      }
-      @media (max-width: 480px) {
-        padding-right: 25px;
-      }
-    }
-  }
-`;
-
-const StyledTabButton = styled.button`
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: var(--tab-height);
-  padding: 0 20px 2px;
-  border-left: 2px solid var(--lightest-navy);
-  background-color: transparent;
-  color: ${({ isActive }) => (isActive ? 'var(--accent)' : 'var(--text-secondary)')};
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
-  text-align: left;
-  white-space: nowrap;
-  transition: color 0.2s, background 0.2s;
-
-  @media (max-width: 768px) {
-    padding: 0 15px 2px;
-  }
-  @media (max-width: 600px) {
-    ${({ theme }) => theme.mixins.flexCenter};
-    min-width: max-content;
-    width: auto;
-    padding: 0 18px;
-    border-left: 0;
-    border-bottom: 2px solid
-      ${({ isActive }) => (isActive ? 'var(--accent)' : 'var(--lightest-navy)')};
-    text-align: center;
-  }
-
-  &:hover,
-  &:focus {
-    background-color: var(--accent-subtle);
-    color: var(--text-primary);
-  }
-`;
-
-const StyledHighlight = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  width: 2px;
-  height: var(--tab-height);
-  border-radius: var(--border-radius);
-  background: var(--green);
-  transform: translateY(calc(${({ activeTabId }) => activeTabId} * var(--tab-height)));
-  transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-  transition-delay: 0.1s;
-
-  @media (max-width: 600px) {
-    display: none;
-  }
-`;
-
-const StyledTabPanels = styled.div`
-  position: relative;
-  width: 100%;
-  margin-left: 20px;
-
-  @media (max-width: 600px) {
-    margin-left: 0;
-  }
-`;
-
-const StyledTabPanel = styled.div`
-  width: 100%;
-  height: auto;
-  padding: 22px 28px;
-  background: var(--bg-elevated);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 8px 32px;
+  margin-left: 28px;
+  padding: 20px 24px;
   border: 0.5px solid var(--bg-border);
   border-radius: 10px;
-  transition: border-color 0.2s;
+  background: var(--bg-elevated);
 
-  @media (max-width: 480px) {
-    padding: 18px 18px;
+  & + & {
+    margin-top: 16px;
   }
 
-  &:hover {
-    border-color: var(--accent-border);
+  /* Marker on the timeline; the current job is filled in. */
+  &:before {
+    content: '';
+    position: absolute;
+    top: 27px;
+    left: -36px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg-primary);
   }
 
-  ul {
-    ${({ theme }) => theme.mixins.fancyList};
-  }
-
-  li {
-    max-width: none;
+  &:first-child:before {
+    background: var(--accent);
   }
 
   h3 {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 8px;
-    font-size: var(--fz-xxl);
-    font-weight: 500;
-    line-height: 1.25;
+    margin: 0;
+    font-size: var(--fz-lg);
+    line-height: 1.35;
 
-    .company-line {
-      color: var(--text-primary);
-      font-size: var(--fz-xxl);
-      font-weight: 600;
-
-      a {
-        color: var(--text-primary);
-        &:hover {
-          color: var(--accent);
-        }
-      }
-    }
-
-    .job-title {
-      color: var(--accent);
-      font-size: var(--fz-lg);
+    span {
+      color: var(--accent-bright);
       font-weight: 500;
     }
   }
 
   .range {
-    margin-bottom: 20px;
+    margin: 2px 0 10px;
     color: var(--text-tertiary);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--light-slate);
+  }
+
+  .result {
+    align-self: center;
+    margin: 0;
+    padding-left: 20px;
+    border-left: 0.5px solid var(--bg-border);
+    color: var(--text-secondary);
+    font-size: var(--fz-xs);
+    line-height: 1.4;
+
+    strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-primary);
+      font-size: var(--fz-xl);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+  }
+
+  details {
+    grid-column: 1 / -1;
+  }
+
+  summary {
+    width: fit-content;
+    padding: 4px 0;
+    color: var(--accent-bright);
+    font-size: var(--fz-xs);
+    cursor: pointer;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  ul {
+    ${({ theme }) => theme.mixins.fancyList};
+    margin-top: 10px;
+    color: var(--light-slate);
+    font-size: var(--fz-sm);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 18px;
+    padding: 18px;
+
+    &:before {
+      left: -26px;
+    }
+
+    .result {
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid var(--accent);
+    }
   }
 `;
 
@@ -196,30 +134,27 @@ const Jobs = () => {
   const data = useStaticQuery(graphql`
     query {
       jobs: allMarkdownRemark(
-        filter: { fileAbsolutePath: { regex: "/content/jobs/" } }
+        filter: {
+          fileAbsolutePath: { regex: "/content/jobs/" }
+          frontmatter: { summary: { ne: null } }
+        }
         sort: { fields: [frontmatter___date], order: DESC }
       ) {
-        edges {
-          node {
-            frontmatter {
-              title
-              company
-              location
-              range
-              url
-            }
-            html
+        nodes {
+          frontmatter {
+            title
+            company
+            range
+            summary
+            result
+            context
           }
+          html
         }
       }
     }
   `);
 
-  const jobsData = data.jobs.edges;
-
-  const [activeTabId, setActiveTabId] = useState(0);
-  const [tabFocus, setTabFocus] = useState(null);
-  const tabs = useRef([]);
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -228,112 +163,39 @@ const Jobs = () => {
       return;
     }
 
-    sr.reveal(revealContainer.current, srConfig());
+    sr.reveal(revealContainer.current, srConfig(200, 0.05));
   }, []);
-
-  const focusTab = () => {
-    if (tabs.current[tabFocus]) {
-      tabs.current[tabFocus].focus();
-      return;
-    }
-    // If we're at the end, go to the start
-    if (tabFocus >= tabs.current.length) {
-      setTabFocus(0);
-    }
-    // If we're at the start, move to the end
-    if (tabFocus < 0) {
-      setTabFocus(tabs.current.length - 1);
-    }
-  };
-
-  // Only re-run the effect if tabFocus changes
-  useEffect(() => focusTab(), [tabFocus]);
-
-  // Focus on tabs when using up & down arrow keys
-  const onKeyDown = e => {
-    switch (e.key) {
-      case KEY_CODES.ARROW_UP: {
-        e.preventDefault();
-        setTabFocus(tabFocus - 1);
-        break;
-      }
-
-      case KEY_CODES.ARROW_DOWN: {
-        e.preventDefault();
-        setTabFocus(tabFocus + 1);
-        break;
-      }
-
-      default: {
-        break;
-      }
-    }
-  };
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
       <h2 className="numbered-heading">Where I’ve Worked</h2>
 
-      <div className="inner">
-        <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
-          {jobsData &&
-            jobsData.map(({ node }, i) => {
-              const { company } = node.frontmatter;
-              return (
-                <StyledTabButton
-                  key={i}
-                  isActive={activeTabId === i}
-                  onClick={() => setActiveTabId(i)}
-                  ref={el => (tabs.current[i] = el)}
-                  id={`tab-${i}`}
-                  role="tab"
-                  tabIndex={activeTabId === i ? '0' : '-1'}
-                  aria-selected={activeTabId === i ? true : false}
-                  aria-controls={`panel-${i}`}>
-                  <span>{company}</span>
-                </StyledTabButton>
-              );
-            })}
-          <StyledHighlight activeTabId={activeTabId} />
-        </StyledTabList>
-
-        <StyledTabPanels>
-          {jobsData &&
-            jobsData.map(({ node }, i) => {
-              const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
-
-              return (
-                <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
-                  <StyledTabPanel
-                    id={`panel-${i}`}
-                    role="tabpanel"
-                    tabIndex={activeTabId === i ? '0' : '-1'}
-                    aria-labelledby={`tab-${i}`}
-                    aria-hidden={activeTabId !== i}
-                    hidden={activeTabId !== i}>
-                    <h3>
-                      <span className="company-line">
-                        {url ? (
-                          <a href={url} className="inline-link">
-                            {company}
-                          </a>
-                        ) : (
-                          <span>{company}</span>
-                        )}
-                      </span>
-                      <span className="job-title">{title}</span>
-                    </h3>
-
-                    <p className="range">{range}</p>
-
-                    <div dangerouslySetInnerHTML={{ __html: html }} />
-                  </StyledTabPanel>
-                </CSSTransition>
-              );
-            })}
-        </StyledTabPanels>
-      </div>
+      <ol>
+        {data.jobs.nodes.map(({ frontmatter, html }) => {
+          const { title, company, range, summary, result, context } = frontmatter;
+          return (
+            <Job key={company}>
+              <div>
+                <h3>
+                  {title} <span>@ {company}</span>
+                </h3>
+                <p className="range">{range}</p>
+                <p className="summary">{summary}</p>
+              </div>
+              {result && (
+                <p className="result">
+                  <strong>{result}</strong>
+                  {context}
+                </p>
+              )}
+              <details>
+                <summary>Details</summary>
+                <div dangerouslySetInnerHTML={{ __html: html }} />
+              </details>
+            </Job>
+          );
+        })}
+      </ol>
     </StyledJobsSection>
   );
 };

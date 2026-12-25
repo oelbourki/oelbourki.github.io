@@ -37,7 +37,7 @@ const StyledHeroSection = styled.section`
 
 const HeroGrid = styled.div`
   display: grid;
-  grid-template-columns: 1fr minmax(240px, 300px);
+  grid-template-columns: 1fr minmax(260px, 330px);
   gap: clamp(28px, 4vw, 48px);
   width: 100%;
   align-items: start;
@@ -74,25 +74,11 @@ const HeroName = styled.h1`
 `;
 
 const HeroRole = styled.p`
-  margin: 0 0 8px;
+  margin: 0 0 20px;
   font-size: clamp(17px, 2.2vw, 21px);
   font-weight: 500;
   line-height: 1.35;
   color: var(--accent-bright);
-`;
-
-const HeroFocus = styled.p`
-  margin: 0 0 18px;
-  max-width: 40em;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-
-  .sep {
-    color: var(--text-tertiary);
-    margin: 0 0.35em;
-  }
 `;
 
 const HeroDesc = styled.p`
@@ -173,7 +159,7 @@ const FactCard = styled.aside`
   min-width: 0;
 
   @media (max-width: 900px) {
-    max-width: 360px;
+    max-width: 440px;
   }
 `;
 
@@ -186,7 +172,7 @@ const FactRow = styled.div`
 `;
 
 const FactLabel = styled.div`
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -199,18 +185,35 @@ const FactValue = styled.div`
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.45;
+`;
 
-  .proof {
-    color: var(--accent-secondary);
+const Results = styled.dl`
+  margin: 6px 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  div + div {
+    margin-top: 6px;
+  }
+
+  dt {
+    color: var(--accent-bright);
+    font-size: 24px;
     font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
 
-  .stack-line {
-    display: block;
-  }
-
-  .stack-line + .stack-line {
-    margin-top: 2px;
+  dd {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.4;
   }
 `;
 
@@ -234,29 +237,10 @@ const Hero = () => {
         </HeroMeta>
         <HeroName>Otmane El Bourki</HeroName>
         <HeroRole>AI Engineer · 3+ years in production</HeroRole>
-        <HeroFocus>
-          Production LLM & RAG
-          <span className="sep" aria-hidden>
-            ·
-          </span>
-          Agentic AI
-          <span className="sep" aria-hidden>
-            ·
-          </span>
-          Inference Optimization
-          <span className="sep" aria-hidden>
-            ·
-          </span>
-          Cloud & MLOps
-          <span className="sep" aria-hidden>
-            ·
-          </span>
-          Evaluation
-        </HeroFocus>
         <HeroDesc>
-          Production LLM, RAG, and agentic systems — delivered{' '}
-          <strong>3× inference throughput at 47% lower cost</strong>; building AI accelerators in
-          ALTEN&apos;s A3 after shipping in finance and hospitality.
+          I build <strong>retrieval, agents and inference</strong> for language models, and take
+          them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in
+          finance and hospitality.
         </HeroDesc>
         <CtaRow>
           <BtnPrimary href="#projects">View projects</BtnPrimary>
@@ -288,21 +272,28 @@ const Hero = () => {
       <FactCard aria-label="Profile facts">
         <FactRow>
           <FactLabel>Now</FactLabel>
-          <FactValue>AI Engineer · ALTEN (A3)</FactValue>
+          <FactValue>AI Engineer at ALTEN</FactValue>
         </FactRow>
         <FactRow>
-          <FactLabel>Stack</FactLabel>
-          <FactValue>
-            <span className="stack-line">RAG · GraphRAG · LangGraph</span>
-            <span className="stack-line">vLLM · Evals · Fine-tuning</span>
-            <span className="stack-line">FastAPI · Azure · GCP</span>
-          </FactValue>
+          <FactLabel>Results</FactLabel>
+          <Results>
+            <div>
+              <dt>3×</dt>
+              <dd>LLM throughput</dd>
+            </div>
+            <div>
+              <dt>−47%</dt>
+              <dd>serving cost</dd>
+            </div>
+            <div>
+              <dt>30 min</dt>
+              <dd>for reports that took half a day</dd>
+            </div>
+          </Results>
         </FactRow>
         <FactRow>
           <FactLabel>Community</FactLabel>
-          <FactValue>
-            <span className="proof">300+</span> members · 1337 AI
-          </FactValue>
+          <FactValue>Founder of 1337 AI, 300+ members</FactValue>
         </FactRow>
       </FactCard>
     </HeroGrid>

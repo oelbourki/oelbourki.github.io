@@ -10,9 +10,6 @@ tech:
   - Python
   - Docker
   - PyPI
-  - Sandbox
-  - Code Execution
-  - Artifact Recovery
 ---
 
-Python package for safe and flexible Python code execution, supporting both Docker (isolated) and Host (fast) backends. Automatically handles code outputs like images, CSV files, and markdown. Open-sourced on PyPI for AI-generated code execution.
+Runs AI-written Python safely inside Docker and brings back the charts, files and text it produced. Published on PyPI and made to drop into agent frameworks.

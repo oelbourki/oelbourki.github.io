@@ -75,7 +75,7 @@ const StyledProject = styled.li`
     align-items: flex-start;
     position: relative;
     height: 100%;
-    padding: 2rem 1.75rem;
+    padding: 1.4rem 1.5rem;
     border-radius: 10px;
     background-color: var(--bg-elevated);
     border: 0.5px solid var(--bg-border);
@@ -89,13 +89,13 @@ const StyledProject = styled.li`
 
   .project-top {
     ${({ theme }) => theme.mixins.flexBetween};
-    margin-bottom: 35px;
+    margin-bottom: 16px;
 
     .folder {
       color: var(--green);
       svg {
-        width: 40px;
-        height: 40px;
+        width: 28px;
+        height: 28px;
       }
     }
 

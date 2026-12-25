@@ -74,7 +74,7 @@ const StyledHamburgerButton = styled.button`
       top: ${props => (props.menuOpen ? `0` : `-10px`)};
       opacity: ${props => (props.menuOpen ? 0 : 1)};
       transition: ${({ menuOpen }) =>
-    menuOpen ? 'var(--ham-before-active)' : 'var(--ham-before)'};
+        menuOpen ? 'var(--ham-before-active)' : 'var(--ham-before)'};
     }
     &:after {
       width: ${props => (props.menuOpen ? `100%` : `80%`)};
@@ -179,10 +179,6 @@ const StyledSidebar = styled.aside`
   }
 `;
 
-const extraLinks = [
-  { name: 'Certifications', url: '/#certifications' },
-];
-
 const navLinkIsActive = (location, url) => {
   if (!url || !url.includes('#')) {
     return false;
@@ -208,7 +204,9 @@ const Menu = () => {
   let lastFocusableEl;
 
   const setFocusables = () => {
-    if (!buttonRef.current || !navRef.current) {return;}
+    if (!buttonRef.current || !navRef.current) {
+      return;
+    }
     menuFocusables = [buttonRef.current, ...Array.from(navRef.current.querySelectorAll('a'))];
     firstFocusableEl = menuFocusables[0];
     lastFocusableEl = menuFocusables[menuFocusables.length - 1];
@@ -283,12 +281,18 @@ const Menu = () => {
 
   // Close when clicking outside hamburger + drawer (drawer is portaled to body)
   useEffect(() => {
-    if (!menuOpen) {return undefined;}
+    if (!menuOpen) {
+      return undefined;
+    }
 
     const listener = event => {
       const target = event.target;
-      if (buttonRef.current?.contains(target)) {return;}
-      if (sidebarRef.current?.contains(target)) {return;}
+      if (buttonRef.current?.contains(target)) {
+        return;
+      }
+      if (sidebarRef.current?.contains(target)) {
+        return;
+      }
       setMenuOpen(false);
     };
 
@@ -301,7 +305,7 @@ const Menu = () => {
     };
   }, [menuOpen]);
 
-  const allNavLinks = [...(navLinks || []), ...extraLinks];
+  const allNavLinks = navLinks || [];
 
   const sidebar =
     portalReady &&
@@ -341,7 +345,10 @@ const Menu = () => {
               <IconGitHub />
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/oelbourki" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/oelbourki"
+              target="_blank"
+              rel="noopener noreferrer">
               <IconLinkedin />
               LinkedIn
             </a>

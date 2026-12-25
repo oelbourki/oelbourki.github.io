@@ -86,12 +86,8 @@ const GlobalStyle = createGlobalStyle`
     background-color: var(--bg-primary);
     color: var(--text-secondary);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.7;
-
-    @media (max-width: 480px) {
-      font-size: 14px;
-    }
+    font-size: 16px;
+    line-height: 1.65;
 
     &.hidden {
       overflow: hidden;
@@ -154,16 +150,16 @@ const GlobalStyle = createGlobalStyle`
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
+    padding: 72px 0;
     max-width: 1100px;
     width: 100%;
 
     @media (max-width: 768px) {
-      padding: 80px 0;
+      padding: 60px 0;
     }
 
     @media (max-width: 480px) {
-      padding: 60px 0;
+      padding: 48px 0;
     }
   }
 
@@ -199,6 +195,23 @@ const GlobalStyle = createGlobalStyle`
     scroll-margin-top: calc(var(--nav-scroll-height) + 24px);
     font-size: clamp(26px, 5vw, var(--fz-heading));
     white-space: nowrap;
+
+    &:before {
+      position: relative;
+      bottom: 4px;
+      counter-increment: section;
+      content: '0' counter(section) '.';
+      margin-right: 10px;
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
+      font-weight: 400;
+
+      @media (max-width: 480px) {
+        margin-bottom: -3px;
+        margin-right: 5px;
+      }
+    }
 
     &:after {
       content: '';

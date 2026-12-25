@@ -20,8 +20,8 @@ const variables = css`
     --accent-secondary-subtle: rgba(252, 115, 77, 0.14);
     --on-accent-secondary: #02070a;
     --text-primary: #f0f0f0;
-    --text-secondary: #888888;
-    --text-tertiary: #8a8a8a;
+    --text-secondary: #a2abb3;
+    --text-tertiary: #87919a;
 
     /* Legacy aliases */
     --dark-navy: #010508;
@@ -32,7 +32,7 @@ const variables = css`
 
     --dark-slate: #666666;
     --slate: var(--text-secondary);
-    --light-slate: #a3a3a3;
+    --light-slate: #b3bbc2;
     --lightest-slate: var(--text-primary);
     --white: var(--text-primary);
 
@@ -42,21 +42,21 @@ const variables = css`
     --pink: #e879f9;
     --blue: var(--accent);
 
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'San Francisco', 'SF Pro Text', system-ui,
-      sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'San Francisco', 'SF Pro Text',
+      system-ui, sans-serif;
     --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
 
     --fz-xxs: 12px;
-    --fz-xs: 13px;
-    --fz-sm: 14px;
-    --fz-md: 15px;
+    --fz-xs: 14px;
+    --fz-sm: 15px;
+    --fz-md: 16px;
     --fz-lg: 18px;
     --fz-xl: 20px;
     --fz-xxl: 22px;
     --fz-heading: 32px;
 
     --border-radius: 6px;
-    --nav-height: 100px;
+    --nav-height: 84px;
     --nav-scroll-height: 70px;
 
     --tab-height: 42px;

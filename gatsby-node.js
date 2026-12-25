@@ -16,6 +16,9 @@ exports.createSchemaCustomization = ({ actions }) => {
       cta: String
       order: Int
       showInProjects: Boolean
+      summary: String
+      result: String
+      context: String
     }
   `;
   createTypes(typeDefs);
@@ -108,7 +111,7 @@ exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
   // Rule.test uses require.resolve(), which can fail to match hoisted/symlinked paths,
   // leaving BaseContext undefined → "Cannot read properties of undefined (reading 'Provider')".
   const reachRouterBaseContextLoader = require.resolve(
-    'gatsby/dist/utils/reach-router-add-basecontext-export-loader'
+    'gatsby/dist/utils/reach-router-add-basecontext-export-loader',
   );
 
   actions.setWebpackConfig({

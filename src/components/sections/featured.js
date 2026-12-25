@@ -31,7 +31,11 @@ const StyledProject = styled.li`
   }
 
   @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.boxShadow};
+    grid-gap: 0;
+    overflow: hidden;
+    border: 0.5px solid var(--bg-border);
+    border-radius: 10px;
+    background: var(--bg-elevated);
   }
 
   &:not(:last-of-type) {
@@ -60,10 +64,10 @@ const StyledProject = styled.li`
       }
       @media (max-width: 768px) {
         grid-column: 1 / -1;
-        padding: 40px 40px 30px;
+        padding: 12px 24px 18px;
       }
       @media (max-width: 480px) {
-        padding: 25px 25px 20px;
+        padding: 10px 18px 14px;
       }
     }
     .project-tech-list {
@@ -101,14 +105,13 @@ const StyledProject = styled.li`
       display: flex;
       flex-direction: column;
       justify-content: center;
-      height: 100%;
       grid-column: 1 / -1;
-      padding: 40px 40px 30px;
-      z-index: 5;
+      grid-row: 2;
+      padding: 12px 24px 18px;
     }
 
     @media (max-width: 480px) {
-      padding: 30px 25px 20px;
+      padding: 10px 18px 14px;
     }
   }
 
@@ -118,19 +121,6 @@ const StyledProject = styled.li`
     align-items: center;
     gap: 8px;
     margin: 10px 0;
-  }
-
-  .project-overline {
-    display: inline-block;
-    margin: 0;
-    color: var(--accent-bright);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 400;
-    background: var(--accent-subtle);
-    border: 0.5px solid var(--accent-border);
-    padding: 3px 9px;
-    border-radius: 20px;
   }
 
   .project-kind {
@@ -206,7 +196,7 @@ const StyledProject = styled.li`
     }
 
     @media (max-width: 768px) {
-      padding: 20px 0;
+      padding: 0;
       background-color: transparent;
       box-shadow: none;
       border: none;
@@ -320,13 +310,11 @@ const StyledProject = styled.li`
 
     @media (max-width: 768px) {
       grid-column: 1 / -1;
-      height: 100%;
-      min-height: 200px;
-      opacity: 0.35;
-    }
-
-    @media (max-width: 480px) {
-      min-height: 180px;
+      grid-row: 1;
+      min-height: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     a {
@@ -354,8 +342,7 @@ const StyledProject = styled.li`
       @media (max-width: 768px) {
         object-fit: cover;
         width: 100%;
-        height: 100%;
-        filter: brightness(40%);
+        height: auto;
       }
     }
   }
@@ -421,7 +408,7 @@ const Featured = () => {
   return (
     <section id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Some Things I’ve Built
+        Projects
       </h2>
 
       <StyledProjectsGrid>
@@ -439,7 +426,6 @@ const Featured = () => {
                 <div className="project-content">
                   <div>
                     <div className="project-meta">
-                      <p className="project-overline">Featured Project</p>
                       {label && <p className="project-kind">{label}</p>}
                     </div>
 
@@ -462,8 +448,8 @@ const Featured = () => {
 
                     <div className="project-links">
                       {cta && (
-                        <a href={cta} aria-label="Learn more" className="cta">
-                          Learn More
+                        <a href={cta} className="cta">
+                          How it works
                         </a>
                       )}
                       {github && (

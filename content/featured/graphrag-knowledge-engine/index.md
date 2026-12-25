@@ -10,10 +10,8 @@ label: 'Independent R&D'
 tech:
   - Neo4j
   - GraphRAG
+  - Hybrid search
   - Python
-  - Hybrid retrieval
-  - LLM reasoning
-  - Financial NLP
 ---
 
-GraphRAG platform for financial and compliance documents: Neo4j knowledge graphs, hybrid vector and full-text retrieval, and LLM-based reasoning for explainable answers during due diligence and risk analysis.
+Answers questions across contracts and filings, and shows the clause behind every statement. A knowledge graph links companies between documents, so it finds connections that plain search misses.

@@ -4,6 +4,7 @@ title: 'ML Research Assistant'
 company: 'Ibn Tofaïl University'
 location: 'Kenitra, Morocco'
 range: 'Jan 2022 – Jun 2023'
+summary: 'Computer vision research, comparing model architectures and training methods.'
 url: ''
 ---
 

@@ -1,9 +1,12 @@
 ---
 date: '2023-06-01'
-title: 'Founding AI Engineer · Fixed-term contract'
+title: 'Founding AI Engineer'
 company: 'Tetricks'
 location: 'Remote'
 range: 'Jun 2023 – Jun 2024'
+summary: 'LLM serving, fine-tuning and image understanding for a hospitality startup.'
+result: '3× throughput'
+context: 'at 47% lower serving cost'
 url: ''
 ---
 

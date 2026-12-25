@@ -4,6 +4,9 @@ title: 'AI Engineer'
 company: 'Independent'
 location: 'Paris, France'
 range: 'Feb 2026 – Jun 2026'
+summary: 'Three projects of my own: a sandbox for AI-written code, a property research agent, and a GraphRAG engine for financial documents.'
+result: '3 h to 15 min'
+context: 'per property research report'
 url: ''
 ---
 

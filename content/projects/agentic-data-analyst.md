@@ -7,12 +7,9 @@ external: ''
 label: 'Independent R&D'
 tech:
   - LangGraph
-  - Python
   - Streamlit
-  - Natural Language
-  - Code Execution
-  - Data Analysis
+  - Python
 showInProjects: true
 ---
 
-AI-powered data analysis platform that converts natural language queries into executable Python code and runs it securely. Fully compatible with Streamlit Cloud, using LangGraph for workflow orchestration and safe code execution.
+Turns a question about a dataset into Python, runs it safely, and shows the result.

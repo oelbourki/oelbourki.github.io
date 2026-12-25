@@ -43,7 +43,7 @@ const StyledCommunitySection = styled.section`
 
   .copy {
     min-width: 0;
-    max-width: 40em;
+    max-width: 52em;
   }
 
   .lead {
@@ -106,7 +106,6 @@ const PhotoGrid = styled.div`
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: clamp(28px, 4vw, 40px);
-  max-width: 760px;
 
   @media (max-width: 480px) {
     gap: 8px;
@@ -406,6 +405,7 @@ const Community = () => {
             <PhotoButton
               type="button"
               $position={photo.position}
+              $ratio="3 / 2"
               aria-label={`View larger: ${photo.caption}`}
               onClick={() => setActiveIndex(i)}>
               <img src={photo.src} alt={photo.alt} width={420} height={420} loading="lazy" />

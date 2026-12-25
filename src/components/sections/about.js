@@ -19,7 +19,36 @@ const StyledAboutSection = styled.section`
   }
 `;
 
-const StyledText = styled.div``;
+const StyledText = styled.div`
+  color: var(--light-slate);
+`;
+
+const Facts = styled.dl`
+  margin: 24px 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 2px 20px;
+    padding: 10px 0;
+    border-top: 0.5px solid var(--bg-border);
+  }
+
+  dt {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+`;
 
 const SkillsHeading = styled.h3`
   margin: 0 0 14px;
@@ -30,19 +59,20 @@ const SkillsHeading = styled.h3`
 
 const AllGroups = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 32px;
-  border-top: 0.5px solid var(--bg-border);
-  padding-top: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 
   @media (max-width: 600px) {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 `;
 
 const SkillGroup = styled.div`
   min-width: 0;
+  padding: 16px 18px;
+  border: 0.5px solid var(--bg-border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
 `;
 
 const GroupTitle = styled.h4`
@@ -55,21 +85,9 @@ const GroupTitle = styled.h4`
   font-family: var(--font-mono);
 `;
 
-const SkillsFocus = styled.p`
-  margin: 0 0 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-
-  strong {
-    color: var(--text-primary);
-    font-weight: 600;
-  }
-`;
-
 const SkillLine = styled.p`
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fz-sm);
   line-height: 1.55;
   color: var(--text-secondary);
 
@@ -218,26 +236,25 @@ const About = () => (
 
     <div className="inner">
       <StyledText>
-        <div>
-          <p>
-              Experienced AI Engineer with <strong>3+ years</strong> in production and{' '}
-            <strong>4.5+ years</strong> in AI/ML including research — systems across retrieval,
-              serving, orchestration, and evaluation. Built multi-agent systems for finance;
-              currently shipping AI accelerators in ALTEN&apos;s A3. Founder of a{' '}
-            <strong>300-member</strong> AI engineering community.
-          </p>
-
-          <p>
-            <strong>Education:</strong> École 42 Paris (RNCP 7, IT Architecture Expert — Data
-              Architecture) · Master&apos;s in AI, Ibn Tofaïl · BSc Computer Science, Ibn Tofaïl ·
-              École 1337 (UM6P) · Baccalauréat Mathématiques Sciences A.
-          </p>
-
-          <p className="about-meta" style={{ marginTop: '1.25rem', fontSize: 'var(--fz-sm)', color: 'var(--text-secondary)' }}>
-            <strong style={{ color: 'var(--text-primary)' }}>Languages:</strong> Arabic (native) ·
-              English (full professional) · French (professional working)
-          </p>
-        </div>
+        <p>
+          I trained in systems programming at 1337 and École 42, and in AI at Ibn Tofaïl. So I care
+          about what happens under the model as much as what comes out of it: how the text was
+          split, how the GPU is used, and how you know the answer is right.
+        </p>
+        <Facts>
+          <div>
+            <dt>École 42, Paris</dt>
+            <dd>Expert in IT Architecture, RNCP level 7</dd>
+          </div>
+          <div>
+            <dt>Ibn Tofaïl University</dt>
+            <dd>Master’s in Artificial Intelligence, BSc in Computer Science</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Arabic (native), English (full professional), French (professional)</dd>
+          </div>
+        </Facts>
       </StyledText>
 
       <StyledPic>
@@ -256,9 +273,6 @@ const About = () => (
 
     <SkillsBlock>
       <SkillsHeading>Skills</SkillsHeading>
-      <SkillsFocus>
-        <strong>Focus:</strong> Agentic AI · RAG / GraphRAG · Inference optimization
-      </SkillsFocus>
       <AllGroups>
         {skillCategories.map(cat => (
           <SkillGroup key={cat.id}>

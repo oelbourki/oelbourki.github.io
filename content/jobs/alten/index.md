@@ -1,9 +1,10 @@
 ---
 date: '2026-06-01'
-title: 'AI Engineer · A3 (AI at ALTEN)'
+title: 'AI Engineer'
 company: 'ALTEN'
 location: 'Rabat, Morocco'
 range: 'Jun 2026 – Present'
+summary: 'An AI search tool that finds relevant past projects and explains why each one matches.'
 url: 'https://www.alten.com/'
 ---
 

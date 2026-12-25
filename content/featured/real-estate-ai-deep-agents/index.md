@@ -10,10 +10,8 @@ label: 'Independent R&D'
 tech:
   - LangGraph
   - DeepAgents
+  - Multi-agent
   - Python
-  - Multi-Agent
-  - Real Estate
-  - RAG
 ---
 
-Multi-agent AI platform built with DeepAgents and LangGraph that helps users search, analyze, and evaluate properties. Combines intelligent orchestration with financial analysis and market research — cutting research from ~3 hours to ~15 minutes.
+Ask for a home in plain language. Specialist agents search listings, check the neighbourhood and work out the return, then hand back one report.

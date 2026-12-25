@@ -111,11 +111,6 @@ const primaryCerts = [
     sub: 'Building & Evaluating Advanced RAG · Dec 2024',
   },
   {
-    abbr: 'FT',
-    title: 'DeepLearning.AI',
-    sub: 'Finetuning LLMs with Lamini · Dec 2024',
-  },
-  {
     abbr: 'ECC',
     title: 'École Centrale Casablanca',
     sub: 'Winter School: Generative AI, with École Polytechnique · Mar 2024',
@@ -128,6 +123,11 @@ const primaryCerts = [
  * so dates show continuous AI learning from 2020.
  */
 const moreCerts = [
+  {
+    abbr: 'FT',
+    title: 'DeepLearning.AI',
+    sub: 'Finetuning LLMs with Lamini · Dec 2024',
+  },
   {
     abbr: 'Q',
     title: 'DeepLearning.AI',
