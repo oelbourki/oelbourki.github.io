@@ -12,7 +12,6 @@ const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
     width: 100%;
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -73,7 +72,7 @@ const GlobalStyle = createGlobalStyle`
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #444444;
+    background: var(--text-tertiary);
   }
 
   body {

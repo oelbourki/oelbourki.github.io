@@ -11,11 +11,22 @@ const _ = require('lodash');
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions;
   const typeDefs = `
+    type FrenchText {
+      title: String
+      body: String
+      label: String
+      range: String
+      summary: String
+      result: String
+      context: String
+      details: [String]
+    }
     type MarkdownRemarkFrontmatter {
       cover: File @fileByRelativePath
       cta: String
       order: Int
       showInProjects: Boolean
+      fr: FrenchText
       summary: String
       result: String
       context: String
@@ -130,6 +141,7 @@ exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
         '@config': path.resolve(__dirname, 'src/config'),
         '@fonts': path.resolve(__dirname, 'src/fonts'),
         '@hooks': path.resolve(__dirname, 'src/hooks'),
+        '@i18n': path.resolve(__dirname, 'src/i18n'),
         '@images': path.resolve(__dirname, 'src/images'),
         '@pages': path.resolve(__dirname, 'src/pages'),
         '@styles': path.resolve(__dirname, 'src/styles'),

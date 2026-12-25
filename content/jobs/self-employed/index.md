@@ -8,6 +8,16 @@ summary: 'Three projects of my own: a sandbox for AI-written code, a property re
 result: '3 h to 15 min'
 context: 'per property research report'
 url: ''
+fr:
+  title: "Ingénieur IA"
+  range: "Févr. 2026 – juin 2026"
+  summary: "Trois projets personnels : un environnement isolé pour le code écrit par l’IA, un agent de recherche immobilière et un moteur GraphRAG pour documents financiers."
+  result: "De 3 h à 15 min"
+  context: "par étude immobilière"
+  details:
+    - "Publication en open source de codibox (PyPI), un moteur d’exécution Python isolé dans Docker, qui s’intègre à LangGraph pour exécuter en sécurité le code généré par l’IA."
+    - "Conception d’une plateforme immobilière multi-agents (LangChain deepagents, 6 sous-agents, plus de 15 outils) pour l’estimation, la rentabilité et l’étude de marché : de 3 heures environ à 15 minutes."
+    - "Plateforme GraphRAG sur Neo4j avec recherche hybride vectorielle et plein texte sur un large corpus financier, pour la due diligence, la conformité et l’analyse des risques."
 ---
 
 - Open-sourced codibox (PyPI), a Docker-sandboxed Python execution engine with namespace isolation, a drop-in tool for safe AI code execution in LangGraph.

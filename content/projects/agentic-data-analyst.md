@@ -10,6 +10,9 @@ tech:
   - Streamlit
   - Python
 showInProjects: true
+fr:
+  label: "R&D indépendante"
+  body: "Transforme une question sur un jeu de données en code Python, l’exécute en sécurité et affiche le résultat."
 ---
 
 Turns a question about a dataset into Python, runs it safely, and shows the result.

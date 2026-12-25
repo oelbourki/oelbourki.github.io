@@ -10,6 +10,9 @@ tags:
   - RAG
   - LLM
   - Production
+fr:
+  title: "GraphRAG en production : une recherche hybride à laquelle les auditeurs peuvent se fier"
+  summary: "Comment un graphe Neo4j, la recherche vectorielle et le plein texte produisent des réponses vérifiables en due diligence. (En anglais)"
 ---
 
 ## Why plain RAG fails on financial documents

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useStaticQuery, graphql } from 'gatsby';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 
 const StyledWriting = styled.section`
   max-width: 1100px;
@@ -43,6 +44,7 @@ const StyledWriting = styled.section`
 `;
 
 const Writing = () => {
+  const { t } = useLang();
   const data = useStaticQuery(graphql`
     query {
       posts: allMarkdownRemark(
@@ -55,6 +57,10 @@ const Writing = () => {
             title
             description
             slug
+            fr {
+              title
+              summary
+            }
           }
         }
       }
@@ -63,17 +69,17 @@ const Writing = () => {
 
   return (
     <StyledWriting id="writing">
-      <h2 className="numbered-heading">Writing</h2>
+      <h2 className="numbered-heading">{t('Writing', 'Articles')}</h2>
       <div className="posts">
-        {data.posts.nodes.map(({ frontmatter: { title, description, slug } }) => (
+        {data.posts.nodes.map(({ frontmatter: { title, description, slug, fr } }) => (
           <Link className="post" key={slug} to={slug}>
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <h3>{t(title, fr?.title)}</h3>
+            <p>{t(description, fr?.summary)}</p>
           </Link>
         ))}
       </div>
       <Link className="inline-link" to="/writing">
-        All writing
+        {t('All writing', 'Tous les articles')}
       </Link>
     </StyledWriting>
   );

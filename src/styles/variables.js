@@ -7,6 +7,8 @@ import { css } from 'styled-components';
  */
 const variables = css`
   :root {
+    color-scheme: dark;
+    --nav-bg: rgba(2, 7, 10, 0.92);
     --bg-primary: #02070a;
     --bg-elevated: #0b1116;
     --bg-border: #1a2229;
@@ -72,6 +74,25 @@ const variables = css`
     --ham-after: bottom 0.1s ease-in 0.25s, transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
     --ham-after-active: bottom 0.1s ease-out,
       transform 0.22s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --nav-bg: rgba(246, 249, 251, 0.94);
+    --bg-primary: #f6f9fb;
+    --bg-elevated: #ffffff;
+    --bg-border: #cfdae2;
+    --accent: #0273ad;
+    --accent-bright: #026ea6;
+    --accent-subtle: rgba(2, 115, 173, 0.08);
+    --accent-border: rgba(2, 115, 173, 0.35);
+    --accent-secondary: #c2410c;
+    --text-primary: #0d1720;
+    --text-secondary: #4d5c68;
+    --text-tertiary: #5a6975;
+    --dark-navy: #f6f9fb;
+    --navy-shadow: rgba(20, 45, 65, 0.16);
+    --light-slate: #3d4b56;
   }
 `;
 

@@ -10,6 +10,9 @@ tags:
   - DeepAgents
   - LLM
   - Production
+fr:
+  title: "Orchestrer plusieurs agents avec LangGraph : ce qui tient en production"
+  summary: "Routage par superviseur, agents spécialisés, outils et modes de défaillance, tirés de projets réels. (En anglais)"
 ---
 
 ## One model is not a product

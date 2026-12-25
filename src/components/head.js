@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet';
 import { useLocation } from '@reach/router';
 import { useStaticQuery, graphql } from 'gatsby';
 import config from '@config';
+import { isHomePath } from '@i18n';
 
 // https://www.gatsbyjs.com/docs/add-seo-component/
 
@@ -42,9 +43,9 @@ const Head = ({ title, description, image, lang }) => {
   };
 
   const sameAs = [
-    ...((config.socialMedia || [])
+    ...(config.socialMedia || [])
       .filter(s => s.name === 'GitHub' || s.name === 'Linkedin')
-      .map(s => s.url)),
+      .map(s => s.url),
     'https://huggingface.co/oelbourki',
   ].filter((url, i, arr) => url && arr.indexOf(url) === i);
 
@@ -98,6 +99,8 @@ const Head = ({ title, description, image, lang }) => {
       <meta charSet="utf-8" />
 
       <link rel="canonical" href={seo.url} />
+      {isHomePath(pathname) && <link rel="alternate" hrefLang="en" href={`${siteUrl}/`} />}
+      {isHomePath(pathname) && <link rel="alternate" hrefLang="fr" href={`${siteUrl}/fr/`} />}
 
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

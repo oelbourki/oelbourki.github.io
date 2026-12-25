@@ -156,7 +156,7 @@ const mixins = {
     &:hover,
     &:focus-visible {
       outline: none;
-      border-color: #555555;
+      border-color: var(--text-tertiary);
       color: var(--text-primary);
       transform: none;
       box-shadow: none;

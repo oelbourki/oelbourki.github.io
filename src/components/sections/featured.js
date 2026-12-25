@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import sr from '@utils/sr';
 import { srConfig } from '@config';
 import { Icon } from '@components/icons';
@@ -288,7 +289,6 @@ const StyledProject = styled.li`
     border-radius: var(--border-radius);
     overflow: hidden;
     border: 1.5px solid var(--bg-border);
-    box-shadow: inset 0 0 0 1px rgba(26, 34, 41, 0.8);
     transition: border-color 0.25s;
     min-height: 280px;
 
@@ -349,6 +349,7 @@ const StyledProject = styled.li`
 `;
 
 const Featured = () => {
+  const { t } = useLang();
   const data = useStaticQuery(graphql`
     {
       featured: allMarkdownRemark(
@@ -372,6 +373,10 @@ const Featured = () => {
               external
               cta
               label
+              fr {
+                body
+                label
+              }
             }
             html
           }
@@ -408,7 +413,7 @@ const Featured = () => {
   return (
     <section id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Projects
+        {t('Projects', 'Projets')}
       </h2>
 
       <StyledProjectsGrid>
@@ -426,7 +431,9 @@ const Featured = () => {
                 <div className="project-content">
                   <div>
                     <div className="project-meta">
-                      {label && <p className="project-kind">{label}</p>}
+                      {label && (
+                        <p className="project-kind">{t(label, frontmatter.fr?.label || label)}</p>
+                      )}
                     </div>
 
                     <h3 className="project-title">
@@ -435,7 +442,9 @@ const Featured = () => {
 
                     <div
                       className="project-description"
-                      dangerouslySetInnerHTML={{ __html: html }}
+                      dangerouslySetInnerHTML={{
+                        __html: t(html, `<p>${frontmatter.fr?.body}</p>`),
+                      }}
                     />
 
                     {tech && tech.length > 0 && (
@@ -449,7 +458,7 @@ const Featured = () => {
                     <div className="project-links">
                       {cta && (
                         <a href={cta} className="cta">
-                          How it works
+                          {t('How it works', 'Comment ça marche')}
                         </a>
                       )}
                       {github && (

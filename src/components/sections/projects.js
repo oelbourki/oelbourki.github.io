@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Icon } from '@components/icons';
@@ -192,6 +193,7 @@ const StyledProject = styled.li`
 `;
 
 const Projects = () => {
+  const { t } = useLang();
   const data = useStaticQuery(graphql`
     query {
       projects: allMarkdownRemark(
@@ -211,6 +213,10 @@ const Projects = () => {
               order
               date
               label
+              fr {
+                body
+                label
+              }
             }
             html
           }
@@ -281,7 +287,7 @@ const Projects = () => {
             </div>
           </div>
 
-          {label && <p className="project-kind">{label}</p>}
+          {label && <p className="project-kind">{t(label, frontmatter.fr?.label || label)}</p>}
 
           <h3 className="project-title">
             <a href={external || github || '#'} target="_blank" rel="noreferrer">
@@ -289,7 +295,10 @@ const Projects = () => {
             </a>
           </h3>
 
-          <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            className="project-description"
+            dangerouslySetInnerHTML={{ __html: t(html, `<p>${frontmatter.fr?.body}</p>`) }}
+          />
         </header>
 
         <footer>
@@ -307,10 +316,10 @@ const Projects = () => {
 
   return (
     <StyledProjectsSection>
-      <h2 ref={revealTitle}>Other Projects</h2>
+      <h2 ref={revealTitle}>{t('Other Projects', 'Autres projets')}</h2>
 
       <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
-        view the archive
+        {t('view the archive', 'voir toutes les archives')}
       </Link>
 
       <ul className="projects-grid">
@@ -346,7 +355,7 @@ const Projects = () => {
 
       {projects.length > GRID_LIMIT && (
         <button className="more-button" onClick={() => setShowMore(!showMore)}>
-          Show {showMore ? 'Less' : 'More'}
+          {showMore ? t('Show less', 'Voir moins') : t('Show more', 'Voir plus')}
         </button>
       )}
     </StyledProjectsSection>

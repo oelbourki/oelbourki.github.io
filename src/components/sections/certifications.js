@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
@@ -181,6 +182,7 @@ const moreCerts = [
 ];
 
 const Certifications = () => {
+  const { t } = useLang();
   const [showMore, setShowMore] = useState(false);
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -215,7 +217,7 @@ const Certifications = () => {
       </Grid>
 
       <button type="button" className="more-button" onClick={() => setShowMore(v => !v)}>
-        Show {showMore ? 'Less' : 'More'}
+        {showMore ? t('Show less', 'Voir moins') : t('Show more', 'Voir plus')}
       </button>
     </StyledCertifications>
   );

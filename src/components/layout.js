@@ -3,6 +3,10 @@ import PropTypes from 'prop-types';
 import styled, { ThemeProvider } from 'styled-components';
 import { Head, Loader, Nav, Social, Email, Footer } from '@components';
 import { GlobalStyle, theme } from '@styles';
+import { LangContext, isHomePath } from '@i18n';
+
+// The intro logo plays once per visit, not every time the language changes.
+let introPlayed = false;
 
 const StyledContent = styled.div`
   display: flex;
@@ -11,9 +15,13 @@ const StyledContent = styled.div`
 `;
 
 const Layout = ({ children, location, title, description, lang }) => {
-  const isHome = location.pathname === '/';
-  const [isLoading, setIsLoading] = useState(isHome);
+  const isHome = isHomePath(location.pathname);
+  const [isLoading, setIsLoading] = useState(location.pathname === '/' && !introPlayed);
   const finishLoading = useCallback(() => setIsLoading(false), []);
+
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
 
   // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
@@ -48,7 +56,7 @@ const Layout = ({ children, location, title, description, lang }) => {
   }, [isLoading]);
 
   return (
-    <>
+    <LangContext.Provider value={lang || 'en'}>
       <Head title={title} description={description} lang={lang} />
 
       <div id="root">
@@ -75,7 +83,7 @@ const Layout = ({ children, location, title, description, lang }) => {
           )}
         </ThemeProvider>
       </div>
-    </>
+    </LangContext.Provider>
   );
 };
 

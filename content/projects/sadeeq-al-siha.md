@@ -10,6 +10,8 @@ tech:
   - PubMedBERT
 label: 'Open Source'
 showInProjects: true
+fr:
+  body: "Répond à des questions médicales à partir de la littérature publiée et cite ses sources."
 ---
 
 Answers medical questions from published literature and cites its sources.

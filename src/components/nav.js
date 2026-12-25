@@ -7,7 +7,8 @@ import styled, { css } from 'styled-components';
 import { navLinks, socialMedia } from '@config';
 import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
-import { Menu } from '@components';
+import { Menu, Controls } from '@components';
+import { useLang, isHomePath } from '@i18n';
 import { IconLogo, IconResume, IconGitHub, IconLinkedin } from '@components/icons';
 
 const StyledHeader = styled.header`
@@ -20,7 +21,7 @@ const StyledHeader = styled.header`
   max-width: 100vw;
   height: var(--nav-height);
   box-sizing: border-box;
-  background-color: rgba(2, 7, 10, 0.88);
+  background-color: var(--nav-bg);
   border-bottom: 0.5px solid var(--bg-border);
   filter: none !important;
   pointer-events: auto !important;
@@ -38,17 +39,17 @@ const StyledHeader = styled.header`
 
   @media (prefers-reduced-motion: no-preference) {
     ${props =>
-    props.scrollDirection === 'up' &&
+      props.scrollDirection === 'up' &&
       !props.scrolledToTop &&
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(2, 7, 10, 0.94);
+        background-color: var(--nav-bg);
         box-shadow: 0 10px 30px -10px var(--navy-shadow);
       `};
 
     ${props =>
-    props.scrollDirection === 'down' &&
+      props.scrollDirection === 'down' &&
       !props.scrolledToTop &&
       css`
         height: var(--nav-scroll-height);
@@ -115,8 +116,9 @@ const StyledLinks = styled.div`
   align-items: center;
   flex-shrink: 1;
   min-width: 0;
+  margin-left: auto;
 
-  @media (max-width: 900px) {
+  @media (max-width: 980px) {
     display: none;
   }
 
@@ -128,7 +130,7 @@ const StyledLinks = styled.div`
     flex-shrink: 1;
     gap: 4px;
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1280px) {
       gap: 0;
     }
 
@@ -144,7 +146,7 @@ const StyledLinks = styled.div`
         text-decoration: none;
         transition: color 0.2s;
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1280px) {
           padding: 10px 8px;
           font-size: 13px;
         }
@@ -174,7 +176,7 @@ const StyledLinks = styled.div`
     gap: 8px;
     margin-left: 12px;
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1280px) {
       gap: 6px;
       margin-left: 8px;
     }
@@ -198,7 +200,7 @@ const StyledLinks = styled.div`
     transition: border-color 0.2s, color 0.2s;
 
     &:hover {
-      border-color: #555555;
+      border-color: var(--text-tertiary);
       color: var(--text-primary);
     }
 
@@ -216,7 +218,7 @@ const StyledLinks = styled.div`
     }
 
     /* At mild zoom / mid widths, keep icons and drop labels so the bar fits */
-    @media (max-width: 1100px) {
+    @media (max-width: 1280px) {
       padding: 7px 10px;
 
       .nav-label {
@@ -244,11 +246,16 @@ const navLinkIsActive = (location, url) => {
     return false;
   }
   const hash = url.slice(url.indexOf('#'));
-  return location.pathname === '/' && location.hash === hash;
+  return isHomePath(location.pathname) && location.hash === hash;
 };
 
 const Nav = ({ isHome }) => {
   const location = useLocation();
+  const { lang, t } = useLang();
+  const links = navLinks.map(({ name, fr, url }) => ({
+    name: t(name, fr),
+    url: lang === 'fr' ? url.replace('/#', '/fr/#') : url,
+  }));
   const [isMounted, setIsMounted] = useState(!isHome);
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
@@ -288,12 +295,12 @@ const Nav = ({ isHome }) => {
   const Logo = (
     <div className="logo" tabIndex="-1">
       {isHome ? (
-        <a href="/" aria-label="home">
+        <a href={t('/', '/fr/')} aria-label="home">
           {logoMark}
           <StyledLogoText>oelbourki</StyledLogoText>
         </a>
       ) : (
-        <Link to="/" aria-label="home">
+        <Link to={t('/', '/fr/')} aria-label="home">
           {logoMark}
           <StyledLogoText>oelbourki</StyledLogoText>
         </Link>
@@ -314,10 +321,9 @@ const Nav = ({ isHome }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="btn-resume"
-          aria-label={resumeLink.ariaLabel || 'CV in English (PDF)'}
-        >
+          aria-label={resumeLink.ariaLabel || 'CV in English (PDF)'}>
           <IconResume />
-          <span className="nav-label">Resume</span>
+          <span className="nav-label">{t('Resume', 'CV')}</span>
         </a>
       )}
       {resumeFrLink && (
@@ -326,8 +332,7 @@ const Nav = ({ isHome }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="btn-resume"
-          aria-label={resumeFrLink.ariaLabel || 'CV in French (PDF)'}
-        >
+          aria-label={resumeFrLink.ariaLabel || 'CV in French (PDF)'}>
           <IconResume />
           <span className="nav-label">CV FR</span>
         </a>
@@ -338,8 +343,7 @@ const Nav = ({ isHome }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="nav-button"
-          aria-label="GitHub"
-        >
+          aria-label="GitHub">
           <IconGitHub />
           <span className="nav-label">GitHub</span>
         </a>
@@ -350,8 +354,7 @@ const Nav = ({ isHome }) => {
           target="_blank"
           rel="noopener noreferrer"
           className="nav-button"
-          aria-label="LinkedIn"
-        >
+          aria-label="LinkedIn">
           <IconLinkedin />
           <span className="nav-label">LinkedIn</span>
         </a>
@@ -368,8 +371,8 @@ const Nav = ({ isHome }) => {
 
             <StyledLinks>
               <ol>
-                {navLinks &&
-                  navLinks.map(({ url, name }, i) => (
+                {links &&
+                  links.map(({ url, name }, i) => (
                     <li key={i} className={navLinkIsActive(location, url) ? 'active' : undefined}>
                       <Link to={url}>{name}</Link>
                     </li>
@@ -378,6 +381,7 @@ const Nav = ({ isHome }) => {
               {HeaderButtons}
             </StyledLinks>
 
+            <Controls />
             <Menu />
           </>
         ) : (
@@ -394,8 +398,7 @@ const Nav = ({ isHome }) => {
               <ol>
                 <TransitionGroup component={null}>
                   {isMounted &&
-                    navLinks &&
-                    navLinks.map(({ url, name }, i) => (
+                    links.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li
                           key={i}
@@ -419,6 +422,7 @@ const Nav = ({ isHome }) => {
               </TransitionGroup>
             </StyledLinks>
 
+            <Controls />
             <TransitionGroup component={null}>
               {isMounted && (
                 <CSSTransition classNames={fadeClass} timeout={timeout}>

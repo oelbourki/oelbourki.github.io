@@ -1,7 +1,8 @@
-/**
- * Implement Gatsby's SSR (Server Side Rendering) APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/ssr-apis/
- */
+import React from 'react';
 
- // You can delete this file if you're not using it
+// Apply a saved theme before first paint, so light-mode visitors never see a dark flash.
+const setTheme = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
+
+export const onRenderBody = ({ setHeadComponents }) => {
+  setHeadComponents([<script key="theme" dangerouslySetInnerHTML={{ __html: setTheme }} />]);
+};

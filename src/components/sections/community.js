@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
@@ -9,9 +10,14 @@ const links = [
   { label: 'Club', href: 'https://1337ai.hackai.ma/' },
   { label: 'ThinkAI', href: 'https://thinkai.ma/' },
   { label: 'HackAI', href: 'https://hackai.ma/' },
-  { label: 'ThinkAI 2023 film', href: 'https://www.youtube.com/watch?v=HOC9x9SLyYA' },
+  {
+    label: 'ThinkAI 2023 film',
+    fr: 'Film ThinkAI 2023',
+    href: 'https://www.youtube.com/watch?v=HOC9x9SLyYA',
+  },
   {
     label: 'Press ’24',
+    fr: 'Presse ’24',
     href:
       'https://fr.le360.ma/economie/ben-guerir-lancement-de-la-2eme-edition-du-think-ia-maroc-le-premier-hackathon-de-son-genre-dans-le_U74KY3Q2NVFHLEEZTWG26PPYFA/',
   },
@@ -22,6 +28,7 @@ const photos = [
     src: '/community/ml-lecture-2022.jpg',
     alt: 'Otmane El Bourki presenting Intro to Machine Learning at 1337 in 2022',
     caption: '2022 · Intro to ML lecture',
+    fr: '2022 · Cours d’introduction au ML',
     position: 'center 40%',
   },
   {
@@ -273,6 +280,7 @@ const LightboxControl = styled.button`
 `;
 
 const Community = () => {
+  const { t } = useLang();
   const revealContainer = useRef(null);
   const closeBtnRef = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -332,32 +340,32 @@ const Community = () => {
         <LightboxPanel
           role="dialog"
           aria-modal="true"
-          aria-label={active.caption}
+          aria-label={t(active.caption, active.fr || active.caption)}
           onClick={event => event.stopPropagation()}>
           <LightboxControl
             ref={closeBtnRef}
             type="button"
             className="close"
-            aria-label="Close photo"
+            aria-label={t('Close photo', 'Fermer la photo')}
             onClick={close}>
             ×
           </LightboxControl>
           <LightboxControl
             type="button"
             className="prev"
-            aria-label="Previous photo"
+            aria-label={t('Previous photo', 'Photo précédente')}
             onClick={showPrev}>
             ‹
           </LightboxControl>
           <LightboxControl
             type="button"
             className="next"
-            aria-label="Next photo"
+            aria-label={t('Next photo', 'Photo suivante')}
             onClick={showNext}>
             ›
           </LightboxControl>
           <img src={active.src} alt={active.alt} />
-          <p className="caption">{active.caption}</p>
+          <p className="caption">{t(active.caption, active.fr || active.caption)}</p>
           <span className="count">
             {activeIndex + 1} / {photos.length}
           </span>
@@ -368,32 +376,47 @@ const Community = () => {
 
   return (
     <StyledCommunitySection id="community" ref={revealContainer}>
-      <h2 className="numbered-heading">Community</h2>
+      <h2 className="numbered-heading">{t('Community', 'Communauté')}</h2>
 
       <div className="copy">
         <p className="lead">
-          Founded <strong>1337 AI</strong> — <span className="proof">300+</span> member AI
-          engineering community at 1337 / UM6P.
+          {t(
+            <>
+              Founded <strong>1337 AI</strong> — <span className="proof">300+</span> member AI
+              engineering community at 1337 / UM6P.
+            </>,
+            <>
+              Fondateur de <strong>1337 AI</strong> — une communauté IA de plus de{' '}
+              <span className="proof">300</span> membres à 1337 / UM6P.
+            </>,
+          )}
         </p>
 
         <ul className="bullets">
           <li>
-            Founded &amp; scaled 1337 AI as President; 2 bootcamps + 6 workshops (Python, ML,
-            generative AI).
+            {t(
+              'Founded & scaled 1337 AI as President; 2 bootcamps + 6 workshops (Python, ML, generative AI).',
+              'Création et développement de 1337 AI en tant que président : 2 bootcamps et 6 ateliers (Python, ML, IA générative).',
+            )}
           </li>
           <li>
-            Co-mentor at <strong>ThinkAI 2023–24</strong> and <strong>HackAI 2025</strong>,
-            alongside mentors from Hugging Face and peers at those events.
+            {t(
+              'Co-mentor at ThinkAI 2023–24 and HackAI 2025, alongside mentors from Hugging Face and peers at those events.',
+              'Co-mentor à ThinkAI 2023–24 et HackAI 2025, aux côtés de mentors de Hugging Face et de pairs.',
+            )}
           </li>
           <li>
-            Campus presence at UM6P — club booths, Discord onboarding, and student AI outreach.
+            {t(
+              'Campus presence at UM6P — club booths, Discord onboarding, and student AI outreach.',
+              'Présence sur le campus de l’UM6P : stands, accueil sur Discord et sensibilisation des étudiants à l’IA.',
+            )}
           </li>
         </ul>
 
         <LinkRow>
-          {links.map(({ label, href }) => (
+          {links.map(({ label, fr, href }) => (
             <LinkChip key={href} href={href} target="_blank" rel="noopener noreferrer">
-              {label}
+              {t(label, fr || label)}
             </LinkChip>
           ))}
         </LinkRow>
@@ -406,11 +429,11 @@ const Community = () => {
               type="button"
               $position={photo.position}
               $ratio="3 / 2"
-              aria-label={`View larger: ${photo.caption}`}
+              aria-label={`${t('View larger', 'Agrandir')}: ${photo.caption}`}
               onClick={() => setActiveIndex(i)}>
               <img src={photo.src} alt={photo.alt} width={420} height={420} loading="lazy" />
             </PhotoButton>
-            <figcaption>{photo.caption}</figcaption>
+            <figcaption>{t(photo.caption, photo.fr || photo.caption)}</figcaption>
           </PhotoFigure>
         ))}
       </PhotoGrid>

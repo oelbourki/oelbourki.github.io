@@ -1,0 +1,48 @@
+# Otmane El Bourki
+
+> AI engineer with 3+ years in production, working between Paris / Île-de-France and Rabat, Morocco. Builds retrieval (RAG, GraphRAG), agents and inference for language models. Currently at ALTEN.
+
+Contact: otmane.elbourki@gmail.com. Always glad to talk with teams working on production LLM systems, especially around Paris.
+
+## Experience
+
+- AI Engineer, ALTEN (Jun 2026 to present): an AI search tool that finds relevant past projects and explains why each one matches.
+- AI Engineer, independent (Feb 2026 to Jun 2026): codibox (sandbox for AI-written code), a property research agent (about 3 hours to 15 minutes per report), and a GraphRAG engine for financial documents.
+- AI Engineer, Impactera (Feb 2025 to Feb 2026): multi-agent reporting platform for financial consultants; reports went from half a day to 30 minutes.
+- Founding AI Engineer, Tetricks (Jun 2023 to Jun 2024): vLLM serving with AWQ/GPTQ quantization and dynamic batching; 3x throughput at 47% lower cost. Fine-tuning and vision models for hospitality.
+- ML Research Assistant, Ibn Tofaïl University (Jan 2022 to Jun 2023): computer vision research.
+
+## Skills
+
+LangGraph, DeepAgents, MCP, GraphRAG, Neo4j, pgvector, Qdrant, reranking, vLLM, AWQ/GPTQ, LoRA fine-tuning, RAG evaluation, LLM-as-judge, LangSmith, Azure, GCP, Docker, Kubernetes, Python, FastAPI, PyTorch, C++/CUDA.
+
+## Education and languages
+
+- École 42, Paris: Expert in IT Architecture (RNCP level 7)
+- Ibn Tofaïl University: Master's in Artificial Intelligence, BSc in Computer Science
+- Arabic (native), English (full professional), French (professional)
+
+## Projects
+
+- [codibox](https://github.com/oelbourki/codibox): runs AI-written Python safely inside Docker; published on PyPI
+- [Real Estate AI Deep Agents](https://github.com/oelbourki/Real-Estate-AI-Deep-Agents): multi-agent property search and analysis
+- [Agentic Data Analyst](https://github.com/oelbourki/AgenticDataAnalyst): turns questions about data into Python and runs it
+- [VoiceForge](https://github.com/oelbourki/VoiceForge): on-device voice cloning
+- [Sadeeq Al-Siha](https://github.com/oelbourki/Sadeeq-Al-Siha-Medical-Chatbot): medical question answering with cited sources
+
+## Writing
+
+- [GraphRAG in Production](https://oelbourki.com/writing/graphrag-production): hybrid retrieval for auditable answers
+- [Multi-Agent Orchestration with LangGraph](https://oelbourki.com/writing/multi-agent-orchestration): patterns and failure modes
+
+## Links
+
+- [Homepage](https://oelbourki.com/)
+- [Page d'accueil en français](https://oelbourki.com/fr/)
+- [Resume (PDF)](https://oelbourki.com/resume.pdf)
+- [GitHub](https://github.com/oelbourki)
+- [LinkedIn](https://www.linkedin.com/in/oelbourki)
+
+## Community
+
+Founder of 1337 AI, a student AI community of 300+ members at 1337 / UM6P. Mentor at ThinkAI 2023-24 and HackAI 2025.

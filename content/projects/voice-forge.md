@@ -10,6 +10,8 @@ tech:
   - Gradio
   - Python
 showInProjects: true
+fr:
+  body: "Clone une voix à partir de quelques secondes d’audio, entièrement sur votre machine."
 ---
 
 Clones a voice from a few seconds of audio, entirely on your own machine.

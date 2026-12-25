@@ -6,9 +6,10 @@ import { useLocation } from '@gatsbyjs/reach-router';
 import styled from 'styled-components';
 import { navLinks, socialMedia } from '@config';
 import { KEY_CODES } from '@utils';
+import { useLang, isHomePath } from '@i18n';
 import { IconResume, IconGitHub, IconLinkedin } from '@components/icons';
 
-const MENU_BREAKPOINT = 900;
+const MENU_BREAKPOINT = 980;
 
 const StyledMenu = styled.div`
   display: none;
@@ -184,11 +185,12 @@ const navLinkIsActive = (location, url) => {
     return false;
   }
   const hash = url.slice(url.indexOf('#'));
-  return location.pathname === '/' && location.hash === hash;
+  return isHomePath(location.pathname) && location.hash === hash;
 };
 
 const Menu = () => {
   const location = useLocation();
+  const { lang, t } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
 
@@ -305,7 +307,10 @@ const Menu = () => {
     };
   }, [menuOpen]);
 
-  const allNavLinks = navLinks || [];
+  const allNavLinks = navLinks.map(({ name, fr, url }) => ({
+    name: t(name, fr),
+    url: lang === 'fr' ? url.replace('/#', '/fr/#') : url,
+  }));
 
   const sidebar =
     portalReady &&
@@ -329,7 +334,7 @@ const Menu = () => {
           <div className="sidebar-links">
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               <IconResume />
-              Resume
+              {t('Resume', 'CV')}
             </a>
             {resumeFrLink && (
               <a

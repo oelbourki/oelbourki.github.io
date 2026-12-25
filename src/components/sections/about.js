@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 
 const StyledAboutSection = styled.section`
   max-width: 1100px;
@@ -162,11 +163,13 @@ const skillCategories = [
   {
     id: 'agentic',
     label: 'Agentic AI',
+    fr: 'IA agentique',
     skills: [{ name: 'LangGraph', highlight: true }, { name: 'DeepAgents' }, { name: 'MCP' }],
   },
   {
     id: 'rag',
     label: 'RAG & Document Intelligence',
+    fr: 'RAG et documents',
     skills: [
       { name: 'GraphRAG', highlight: true },
       { name: 'Neo4j' },
@@ -178,6 +181,7 @@ const skillCategories = [
   {
     id: 'llm-eng',
     label: 'LLM Engineering',
+    fr: 'Ingénierie LLM',
     skills: [
       { name: 'vLLM', highlight: true },
       { name: 'AWQ/GPTQ' },
@@ -187,8 +191,9 @@ const skillCategories = [
   {
     id: 'evaluation',
     label: 'Evaluation & Observability',
+    fr: 'Évaluation et suivi',
     skills: [
-      { name: 'RAG evaluation', highlight: true },
+      { name: 'RAG evaluation', fr: 'Évaluation RAG', highlight: true },
       { name: 'LLM-as-Judge' },
       { name: 'LangSmith' },
     ],
@@ -196,6 +201,7 @@ const skillCategories = [
   {
     id: 'mlops',
     label: 'Cloud & MLOps',
+    fr: 'Cloud et MLOps',
     skills: [
       { name: 'Azure', highlight: true },
       { name: 'GCP' },
@@ -206,6 +212,7 @@ const skillCategories = [
   {
     id: 'programming',
     label: 'Programming',
+    fr: 'Programmation',
     skills: [
       { name: 'Python', highlight: true },
       { name: 'FastAPI' },
@@ -215,76 +222,100 @@ const skillCategories = [
   },
 ];
 
-const SkillTokens = ({ skills }) => (
-  <>
-    {skills.map((s, i) => (
-      <React.Fragment key={s.name}>
-        {i > 0 && ' · '}
-        {s.highlight ? <strong>{s.name}</strong> : s.name}
-      </React.Fragment>
-    ))}
-  </>
-);
+const SkillTokens = ({ skills }) => {
+  const { t } = useLang();
+
+  return (
+    <>
+      {skills.map((s, i) => (
+        <React.Fragment key={s.name}>
+          {i > 0 && ' · '}
+          {s.highlight ? <strong>{t(s.name, s.fr || s.name)}</strong> : s.name}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
 
 SkillTokens.propTypes = {
   skills: PropTypes.array.isRequired,
 };
 
-const About = () => (
-  <StyledAboutSection id="about">
-    <h2 className="numbered-heading">About Me</h2>
+const About = () => {
+  const { t } = useLang();
 
-    <div className="inner">
-      <StyledText>
-        <p>
-          I trained in systems programming at 1337 and École 42, and in AI at Ibn Tofaïl. So I care
-          about what happens under the model as much as what comes out of it: how the text was
-          split, how the GPU is used, and how you know the answer is right.
-        </p>
-        <Facts>
-          <div>
-            <dt>École 42, Paris</dt>
-            <dd>Expert in IT Architecture, RNCP level 7</dd>
-          </div>
-          <div>
-            <dt>Ibn Tofaïl University</dt>
-            <dd>Master’s in Artificial Intelligence, BSc in Computer Science</dd>
-          </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>Arabic (native), English (full professional), French (professional)</dd>
-          </div>
-        </Facts>
-      </StyledText>
+  return (
+    <StyledAboutSection id="about">
+      <h2 className="numbered-heading">{t('About Me', 'À propos')}</h2>
 
-      <StyledPic>
-        <div className="wrapper">
-          <StaticImage
-            className="img"
-            src="../../../static/community/me.webp"
-            width={500}
-            quality={95}
-            formats={['AUTO', 'WEBP']}
-            alt="Otmane El Bourki at the ThinkAI 2023 hackathon"
-          />
-        </div>
-      </StyledPic>
-    </div>
+      <div className="inner">
+        <StyledText>
+          <p>
+            {t(
+              'I trained in systems programming at 1337 and École 42, and in AI at Ibn Tofaïl. So I care about what happens under the model as much as what comes out of it: how the text was split, how the GPU is used, and how you know the answer is right.',
+              'Je me suis formé à la programmation système à 1337 et à l’École 42, et à l’IA à Ibn Tofaïl. Je m’intéresse donc autant à ce qui se passe sous le modèle qu’à ce qui en sort : comment le texte est découpé, comment le GPU est utilisé et comment vérifier que la réponse est juste.',
+            )}
+          </p>
+          <Facts>
+            <div>
+              <dt>École 42, Paris</dt>
+              <dd>
+                {t(
+                  'Expert in IT Architecture, RNCP level 7',
+                  'Expert en architecture informatique, RNCP niveau 7',
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('Ibn Tofaïl University', 'Université Ibn Tofaïl')}</dt>
+              <dd>
+                {t(
+                  'Master’s in Artificial Intelligence, BSc in Computer Science',
+                  'Master en intelligence artificielle, licence en informatique',
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('Languages', 'Langues')}</dt>
+              <dd>
+                {t(
+                  'Arabic (native), English (full professional), French (professional)',
+                  'Arabe (langue maternelle), anglais (courant), français (professionnel)',
+                )}
+              </dd>
+            </div>
+          </Facts>
+        </StyledText>
 
-    <SkillsBlock>
-      <SkillsHeading>Skills</SkillsHeading>
-      <AllGroups>
-        {skillCategories.map(cat => (
-          <SkillGroup key={cat.id}>
-            <GroupTitle>{cat.label}</GroupTitle>
-            <SkillLine>
-              <SkillTokens skills={cat.skills} />
-            </SkillLine>
-          </SkillGroup>
-        ))}
-      </AllGroups>
-    </SkillsBlock>
-  </StyledAboutSection>
-);
+        <StyledPic>
+          <div className="wrapper">
+            <StaticImage
+              className="img"
+              src="../../../static/community/me.webp"
+              width={500}
+              quality={95}
+              formats={['AUTO', 'WEBP']}
+              alt="Otmane El Bourki, ThinkAI 2023"
+            />
+          </div>
+        </StyledPic>
+      </div>
+
+      <SkillsBlock>
+        <SkillsHeading>{t('Skills', 'Compétences')}</SkillsHeading>
+        <AllGroups>
+          {skillCategories.map(cat => (
+            <SkillGroup key={cat.id}>
+              <GroupTitle>{t(cat.label, cat.fr || cat.label)}</GroupTitle>
+              <SkillLine>
+                <SkillTokens skills={cat.skills} />
+              </SkillLine>
+            </SkillGroup>
+          ))}
+        </AllGroups>
+      </SkillsBlock>
+    </StyledAboutSection>
+  );
+};
 
 export default About;

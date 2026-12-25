@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import { Link } from 'gatsby';
 import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { socialMedia } from '@config';
 import { IconEmail, IconResume } from '@components/icons';
 import { loaderDelay } from '@utils';
@@ -98,7 +98,7 @@ const HeroName = styled.h1`
   margin: 0 0 10px;
   font-size: clamp(34px, 5.5vw, 46px);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
@@ -249,6 +249,7 @@ const Results = styled.dl`
 `;
 
 const Hero = () => {
+  const { t } = useLang();
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
   const resumeFrLink = socialMedia.find(s => s.name === 'ResumeFr');
@@ -274,31 +275,39 @@ const Hero = () => {
           />
           <div>
             <HeroMeta>
-              Paris / Île-de-France · Rabat, Morocco ·{' '}
-              <Link to="/fr" lang="fr" hrefLang="fr">
-                Français
-              </Link>
+              {t('Paris / Île-de-France · Rabat, Morocco', 'Paris / Île-de-France · Rabat, Maroc')}
             </HeroMeta>
             <HeroName>Otmane El Bourki</HeroName>
-            <HeroRole>AI Engineer · 3+ years in production</HeroRole>
+            <HeroRole>
+              {t('AI Engineer · 3+ years in production', 'Ingénieur IA · 3+ ans en production')}
+            </HeroRole>
           </div>
         </Identity>
         <HeroDesc>
-          I build <strong>retrieval, agents and inference</strong> for language models, and take
-          them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in
-          finance and hospitality.
+          {t(
+            <>
+              I build <strong>retrieval, agents and inference</strong> for language models, and take
+              them from first prototype to daily use. Now building AI tools at ALTEN, after shipping
+              in finance and hospitality.
+            </>,
+            <>
+              Je conçois la <strong>recherche documentaire, les agents et l’inférence</strong> pour
+              les modèles de langage, du premier prototype à l’usage quotidien. Je développe
+              aujourd’hui des outils IA chez ALTEN, après la finance et l’hôtellerie.
+            </>,
+          )}
         </HeroDesc>
         <CtaRow>
-          <BtnPrimary href="#projects">View projects</BtnPrimary>
+          <BtnPrimary href="#projects">{t('View projects', 'Voir les projets')}</BtnPrimary>
           <BtnOutline href="mailto:otmane.elbourki@gmail.com">
             <IconEmail />
-            Email
+            {t('Email', 'E-mail')}
           </BtnOutline>
           <BtnOutline href="/resume.pdf" target="_blank" rel="noreferrer">
             <span aria-hidden="true">
               <IconResume />
             </span>
-            Resume
+            {t('Resume', 'CV')}
           </BtnOutline>
           {resumeFrLink && (
             <BtnOutline
@@ -317,29 +326,33 @@ const Hero = () => {
 
       <FactCard aria-label="Profile facts">
         <FactRow>
-          <FactLabel>Now</FactLabel>
-          <FactValue>AI Engineer at ALTEN</FactValue>
+          <FactLabel>{t('Now', 'Actuellement')}</FactLabel>
+          <FactValue>{t('AI Engineer at ALTEN', 'Ingénieur IA chez ALTEN')}</FactValue>
         </FactRow>
         <FactRow>
-          <FactLabel>Results</FactLabel>
+          <FactLabel>{t('Results', 'Résultats')}</FactLabel>
           <Results>
             <div>
               <dt>3×</dt>
-              <dd>LLM throughput</dd>
+              <dd>{t('LLM throughput', 'débit des LLM')}</dd>
             </div>
             <div>
-              <dt>−47%</dt>
-              <dd>serving cost</dd>
+              <dt>{t('−47%', '−47 %')}</dt>
+              <dd>{t('serving cost', 'coût d’inférence')}</dd>
             </div>
             <div>
               <dt>30 min</dt>
-              <dd>for reports that took half a day</dd>
+              <dd>
+                {t('for reports that took half a day', 'par rapport, contre une demi-journée')}
+              </dd>
             </div>
           </Results>
         </FactRow>
         <FactRow>
-          <FactLabel>Community</FactLabel>
-          <FactValue>Founder of 1337 AI, 300+ members</FactValue>
+          <FactLabel>{t('Community', 'Communauté')}</FactLabel>
+          <FactValue>
+            {t('Founder of 1337 AI, 300+ members', 'Fondateur de 1337 AI, 300+ membres')}
+          </FactValue>
         </FactRow>
       </FactCard>
     </HeroGrid>

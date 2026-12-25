@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
@@ -131,6 +132,7 @@ const Job = styled.li`
 `;
 
 const Jobs = () => {
+  const { t } = useLang();
   const data = useStaticQuery(graphql`
     query {
       jobs: allMarkdownRemark(
@@ -148,6 +150,14 @@ const Jobs = () => {
             summary
             result
             context
+            fr {
+              title
+              range
+              summary
+              result
+              context
+              details
+            }
           }
           html
         }
@@ -168,16 +178,18 @@ const Jobs = () => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">Where I’ve Worked</h2>
+      <h2 className="numbered-heading">{t('Where I’ve Worked', 'Expérience')}</h2>
 
       <ol>
         {data.jobs.nodes.map(({ frontmatter, html }) => {
-          const { title, company, range, summary, result, context } = frontmatter;
+          const { company } = frontmatter;
+          const { title, range, summary, result, context } = t(frontmatter, frontmatter.fr);
           return (
             <Job key={company}>
               <div>
                 <h3>
-                  {title} <span>@ {company}</span>
+                  {title}{' '}
+                  <span>@ {company === 'Independent' ? t(company, 'Indépendant') : company}</span>
                 </h3>
                 <p className="range">{range}</p>
                 <p className="summary">{summary}</p>
@@ -189,8 +201,15 @@ const Jobs = () => {
                 </p>
               )}
               <details>
-                <summary>Details</summary>
-                <div dangerouslySetInnerHTML={{ __html: html }} />
+                <summary>{t('Details', 'Détails')}</summary>
+                {t(
+                  <div dangerouslySetInnerHTML={{ __html: html }} />,
+                  <ul>
+                    {frontmatter.fr.details.map(item => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>,
+                )}
               </details>
             </Job>
           );

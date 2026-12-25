@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import { useLang } from '@i18n';
 import { IconEmail } from '@components/icons';
 import { srConfig, email } from '@config';
 import sr from '@utils/sr';
@@ -60,6 +61,7 @@ const StyledContactSection = styled.section`
 `;
 
 const Contact = () => {
+  const { t } = useLang();
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -73,19 +75,22 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <h2 className="numbered-heading overline">{t('What’s Next?', 'Et maintenant ?')}</h2>
 
-      <h2 className="title">Let&apos;s build something meaningful</h2>
+      <h2 className="title">
+        {t('Let’s build something meaningful', 'Construisons quelque chose d’utile')}
+      </h2>
 
       <p className="body">
-        I like hard problems in production LLM systems: retrieval you can trust, agents that hold
-        up, inference that stays affordable. I&apos;m always glad to talk with teams working on
-        them, especially around Paris. If that sounds like yours, my inbox is open.
+        {t(
+          'I like hard problems in production LLM systems: retrieval you can trust, agents that hold up, inference that stays affordable. I’m always glad to talk with teams working on them, especially around Paris. If that sounds like yours, my inbox is open.',
+          'J’aime les problèmes difficiles des systèmes LLM en production : une recherche fiable, des agents robustes, une inférence abordable. J’échange toujours avec plaisir avec les équipes qui y travaillent, surtout autour de Paris. Si c’est votre cas, écrivez-moi.',
+        )}
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
         <IconEmail />
-        Get in touch
+        {t('Get in touch', 'Me contacter')}
       </a>
     </StyledContactSection>
   );
