@@ -27,6 +27,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       order: Int
       showInProjects: Boolean
       group: String
+      hidden: Boolean
       fr: FrenchText
       summary: String
       result: String

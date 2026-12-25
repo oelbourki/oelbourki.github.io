@@ -1,6 +1,8 @@
 ---
 date: '2024-10-01'
 group: 'background'
+# Hidden from the homepage. Delete the next line to show it again.
+hidden: true
 title: "IT Architecture Expert"
 company: "École 42 Paris"
 range: "Oct 2024 – Feb 2025"

@@ -150,7 +150,7 @@ const Jobs = () => {
       jobs: allMarkdownRemark(
         filter: {
           fileAbsolutePath: { regex: "/content/jobs/" }
-          frontmatter: { summary: { ne: null } }
+          frontmatter: { summary: { ne: null }, hidden: { ne: true } }
         }
         sort: { fields: [frontmatter___date], order: DESC }
       ) {
@@ -235,7 +235,7 @@ const Jobs = () => {
 
       {timeline(all.filter(({ frontmatter }) => !frontmatter.group))}
 
-      <h3 className="subheading">{t('Education and leadership', 'Formation et engagement')}</h3>
+      <h3 className="subheading">{t('Leadership', 'Engagement')}</h3>
       {timeline(all.filter(({ frontmatter }) => frontmatter.group))}
     </StyledJobsSection>
   );
