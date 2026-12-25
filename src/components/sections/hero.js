@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import { Link } from 'gatsby';
+import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import { socialMedia } from '@config';
 import { IconEmail, IconResume } from '@components/icons';
@@ -51,8 +52,38 @@ const HeroCopy = styled.div`
   min-width: 0;
 `;
 
+const Identity = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+
+  .photo {
+    flex: none;
+    width: 128px;
+    height: 128px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+
+  .photo img {
+    border-radius: 50%;
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    .photo {
+      width: 104px;
+      height: 104px;
+    }
+  }
+`;
+
 const HeroMeta = styled.p`
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-size: 13px;
   line-height: 1.4;
   color: var(--text-secondary);
@@ -74,7 +105,7 @@ const HeroName = styled.h1`
 `;
 
 const HeroRole = styled.p`
-  margin: 0 0 20px;
+  margin: 0;
   font-size: clamp(17px, 2.2vw, 21px);
   font-weight: 500;
   line-height: 1.35;
@@ -229,14 +260,29 @@ const Hero = () => {
   const inner = (
     <HeroGrid>
       <HeroCopy>
-        <HeroMeta>
-          Paris / Île-de-France · Rabat, Morocco ·{' '}
-          <Link to="/fr" lang="fr" hrefLang="fr">
-            Français
-          </Link>
-        </HeroMeta>
-        <HeroName>Otmane El Bourki</HeroName>
-        <HeroRole>AI Engineer · 3+ years in production</HeroRole>
+        <Identity>
+          <StaticImage
+            className="photo"
+            src="../../images/me-headshot.jpg"
+            width={256}
+            height={256}
+            quality={90}
+            placeholder="none"
+            loading="eager"
+            formats={['AUTO', 'WEBP']}
+            alt="Otmane El Bourki"
+          />
+          <div>
+            <HeroMeta>
+              Paris / Île-de-France · Rabat, Morocco ·{' '}
+              <Link to="/fr" lang="fr" hrefLang="fr">
+                Français
+              </Link>
+            </HeroMeta>
+            <HeroName>Otmane El Bourki</HeroName>
+            <HeroRole>AI Engineer · 3+ years in production</HeroRole>
+          </div>
+        </Identity>
         <HeroDesc>
           I build <strong>retrieval, agents and inference</strong> for language models, and take
           them from first prototype to daily use. Now building AI tools at ALTEN, after shipping in

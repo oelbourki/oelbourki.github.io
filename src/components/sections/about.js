@@ -261,11 +261,11 @@ const About = () => (
         <div className="wrapper">
           <StaticImage
             className="img"
-            src="../../images/me-headshot.jpg"
+            src="../../../static/community/me.webp"
             width={500}
             quality={95}
             formats={['AUTO', 'WEBP']}
-            alt="Professional headshot of Otmane El Bourki, AI Engineer"
+            alt="Otmane El Bourki at the ThinkAI 2023 hackathon"
           />
         </div>
       </StyledPic>
