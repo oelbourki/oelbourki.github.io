@@ -23,12 +23,12 @@ const PrismStyles = css`
   .gatsby-highlight {
     background-color: ${prismColors.bg};
     color: ${prismColors.grey};
-    border-radius: var(--border-radius);
+    border-radius: 0;
     margin: 2em 0;
     padding: 1.25em;
     overflow: auto;
     position: relative;
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: var(--fz-md);
   }
 
@@ -65,12 +65,12 @@ const PrismStyles = css`
   /* File names */
   .gatsby-code-title {
     padding: 1em 1.5em;
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: var(--fz-xs);
     background-color: ${prismColors.bg};
     color: ${prismColors.grey};
-    border-top-left-radius: var(--border-radius);
-    border-top-right-radius: var(--border-radius);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
     border-bottom: 1px solid ${prismColors.lineHighlight};
 
     & + .gatsby-highlight {
@@ -96,7 +96,7 @@ const PrismStyles = css`
     background: var(--lightest-navy);
     color: var(--white);
     font-size: var(--fz-xxs);
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     line-height: 1.5;
     letter-spacing: 0.1em;
     text-transform: uppercase;

@@ -1,94 +1,41 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import styled from 'styled-components';
-import { IconEmail } from '@components/icons';
-import { srConfig, email } from '@config';
-import sr from '@utils/sr';
-import { usePrefersReducedMotion } from '@hooks';
+import { email } from '@config';
 
-const StyledContactSection = styled.section`
-  max-width: 600px;
-  margin: 0 auto 100px;
-  text-align: center;
+const Section = styled.section`
+  background: var(--ink);
+  color: var(--ground);
+  padding: 72px 0 76px;
 
-  @media (max-width: 768px) {
-    margin: 0 auto 50px;
+  p {
+    margin-top: 14px;
+    font-size: var(--size-lead);
+    line-height: 1.45;
   }
 
-  .overline {
-    display: block;
-    margin-bottom: 20px;
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: var(--fz-md);
-    font-weight: 400;
-
-    &:before {
-      bottom: 0;
-      font-size: var(--fz-sm);
-    }
-
-    &:after {
-      display: none;
-    }
+  a {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: clamp(22px, 3.2vw, 34px);
+    font-weight: 700;
   }
 
-  .title {
-    font-size: clamp(40px, 5vw, 60px);
-    color: var(--text-primary);
-  }
-
-  .body {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    font-size: var(--fz-md);
-  }
-
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+  :focus-visible {
+    outline-color: var(--ground);
   }
 `;
 
-const Contact = () => {
-  const revealContainer = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    sr.reveal(revealContainer.current, srConfig());
-  }, []);
-
-  return (
-    <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
-
-      <h2 className="title">Let&apos;s build something meaningful</h2>
-
-      <p className="body">
-        I like hard problems in production LLM systems: retrieval you can trust, agents that hold
-        up, inference that stays affordable. I&apos;m always glad to talk with teams working on
-        them, especially around Paris. If that sounds like yours, my inbox is open.
+const Contact = () => (
+  <Section id="contact">
+    <div className="wrap">
+      <h2>Working on something like this?</h2>
+      <p>
+        I’m always glad to talk with teams building retrieval, agents or inference for real use,
+        especially around Paris.
       </p>
-
-      <a className="email-link" href={`mailto:${email}`}>
-        <IconEmail />
-        Get in touch
-      </a>
-    </StyledContactSection>
-  );
-};
+      <a href={`mailto:${email}`}>{email}</a>
+    </div>
+  </Section>
+);
 
 export default Contact;

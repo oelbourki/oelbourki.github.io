@@ -3,6 +3,7 @@ order: 2
 date: '2025-01-01'
 title: 'Real Estate AI Deep Agents'
 cover: './cover.png'
+alt: 'The agent answering a request for homes in Denver, listing the tools it called and the first property'
 github: 'https://github.com/oelbourki/Real-Estate-AI-Deep-Agents'
 external: ''
 cta: '/writing/multi-agent-orchestration'
@@ -16,4 +17,4 @@ tech:
   - RAG
 ---
 
-Multi-agent AI platform built with DeepAgents and LangGraph that helps users search, analyze, and evaluate properties. Combines intelligent orchestration with financial analysis and market research — cutting research from ~3 hours to ~15 minutes.
+Ask for a home in plain language. Specialist agents search listings, check the neighbourhood and work out the return, then hand back one report. Built with LangGraph and DeepAgents.

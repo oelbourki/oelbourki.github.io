@@ -15,4 +15,4 @@ tech:
 showInProjects: true
 ---
 
-Open-source, on-device voice cloning and text-to-speech (TTS) application built with NeuTTS Air, Python, and Gradio. Supports instant speaker cloning from a few seconds of audio for privacy-preserving, local voice synthesis.
+Clones a voice from a few seconds of audio, entirely on your own machine. NeuTTS Air and Gradio.

@@ -15,4 +15,4 @@ label: 'Open Source'
 showInProjects: true
 ---
 
-Built a medical RAG stack (Meditron 7B, Qdrant, PubMedBERT) that grounds clinical answers in literature and serves them through a Chainlit UI on Ollama.
+Answers medical questions from published literature and cites it. Meditron 7B, Qdrant and PubMedBERT.

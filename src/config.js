@@ -9,7 +9,7 @@ module.exports = {
       url: 'https://github.com/oelbourki',
     },
     {
-      name: 'Linkedin',
+      name: 'LinkedIn',
       url: 'https://www.linkedin.com/in/oelbourki',
     },
     {
@@ -26,51 +26,15 @@ module.exports = {
   ],
 
   navLinks: [
-    {
-      name: 'About',
-      url: '/#about',
-    },
-    {
-      name: 'Experience',
-      url: '/#jobs',
-    },
-    {
-      name: 'Work',
-      url: '/#projects',
-    },
-    {
-      name: 'Community',
-      url: '/#community',
-    },
-    {
-      name: 'Writing',
-      url: '/writing',
-    },
-    {
-      name: 'Contact',
-      url: '/#contact',
-    },
+    { name: 'Experience', url: '/#experience' },
+    { name: 'Projects', url: '/#projects' },
+    { name: 'Writing', url: '/writing' },
+    { name: 'Contact', url: '/#contact' },
   ],
 
   colors: {
-    green: '#0297de',
-    navy: '#02070a',
-    darkNavy: '#010508',
+    green: '#16181d',
+    navy: '#ffffff',
+    darkNavy: '#ffffff',
   },
-
-  srConfig: (delay = 200, viewFactor = 0.25) => ({
-    origin: 'bottom',
-    distance: '20px',
-    duration: 500,
-    delay,
-    rotate: { x: 0, y: 0, z: 0 },
-    opacity: 0,
-    scale: 1,
-    easing: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-    mobile: true,
-    reset: false,
-    useDelay: 'always',
-    viewFactor,
-    viewOffset: { top: 0, right: 0, bottom: 0, left: 0 },
-  }),
 };

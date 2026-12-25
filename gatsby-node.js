@@ -16,6 +16,9 @@ exports.createSchemaCustomization = ({ actions }) => {
       cta: String
       order: Int
       showInProjects: Boolean
+      summary: String
+      result: String
+      alt: String
     }
   `;
   createTypes(typeDefs);
@@ -81,34 +84,12 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 };
 
 // https://www.gatsbyjs.org/docs/node-apis/#onCreateWebpackConfig
-exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
-  // https://www.gatsbyjs.org/docs/debugging-html-builds/#fixing-third-party-modules
-  if (stage === 'build-html' || stage === 'develop-html') {
-    actions.setWebpackConfig({
-      module: {
-        rules: [
-          {
-            test: /scrollreveal/,
-            use: loaders.null(),
-          },
-          {
-            test: /animejs/,
-            use: loaders.null(),
-          },
-          {
-            test: /miniraf/,
-            use: loaders.null(),
-          },
-        ],
-      },
-    });
-  }
-
+exports.onCreateWebpackConfig = ({ actions }) => {
   // Gatsby injects BaseContext into @gatsbyjs/reach-router via a loader; the default
   // Rule.test uses require.resolve(), which can fail to match hoisted/symlinked paths,
   // leaving BaseContext undefined → "Cannot read properties of undefined (reading 'Provider')".
   const reachRouterBaseContextLoader = require.resolve(
-    'gatsby/dist/utils/reach-router-add-basecontext-export-loader'
+    'gatsby/dist/utils/reach-router-add-basecontext-export-loader',
   );
 
   actions.setWebpackConfig({
@@ -126,11 +107,9 @@ exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
         '@components': path.resolve(__dirname, 'src/components'),
         '@config': path.resolve(__dirname, 'src/config'),
         '@fonts': path.resolve(__dirname, 'src/fonts'),
-        '@hooks': path.resolve(__dirname, 'src/hooks'),
         '@images': path.resolve(__dirname, 'src/images'),
         '@pages': path.resolve(__dirname, 'src/pages'),
         '@styles': path.resolve(__dirname, 'src/styles'),
-        '@utils': path.resolve(__dirname, 'src/utils'),
         // Single React instance (avoids context / hook runtime errors from duplicates)
         react: path.resolve(__dirname, 'node_modules/react'),
         'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),

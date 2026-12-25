@@ -42,9 +42,9 @@ const Head = ({ title, description, image, lang }) => {
   };
 
   const sameAs = [
-    ...((config.socialMedia || [])
-      .filter(s => s.name === 'GitHub' || s.name === 'Linkedin')
-      .map(s => s.url)),
+    ...(config.socialMedia || [])
+      .filter(s => s.name === 'GitHub' || s.name === 'LinkedIn')
+      .map(s => s.url),
     'https://huggingface.co/oelbourki',
   ].filter((url, i, arr) => url && arr.indexOf(url) === i);
 
@@ -98,13 +98,6 @@ const Head = ({ title, description, image, lang }) => {
       <meta charSet="utf-8" />
 
       <link rel="canonical" href={seo.url} />
-
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      />
 
       <meta name="description" content={seo.description} />
       <meta name="image" content={seo.image} />

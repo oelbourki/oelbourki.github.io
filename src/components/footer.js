@@ -1,75 +1,36 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Icon } from '@components/icons';
-import { socialMedia } from '@config';
+import { email, socialMedia } from '@config';
 
 const StyledFooter = styled.footer`
-  ${({ theme }) => theme.mixins.flexCenter};
-  flex-direction: column;
-  height: auto;
-  min-height: 70px;
-  padding: 15px;
-  text-align: center;
-`;
+  padding: 28px 0 40px;
+  font-size: var(--size-small);
 
-const StyledSocialLinks = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-    width: 100%;
-    max-width: 270px;
-    margin: 0 auto 10px;
-    color: var(--light-slate);
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
   }
-
-  ul {
-    ${({ theme }) => theme.mixins.flexBetween};
-    padding: 0;
-    margin: 0;
-    list-style: none;
-
-    a {
-      padding: 10px;
-      svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
-  }
-`;
-
-const StyledCredit = styled.div`
-  color: var(--light-slate);
-  font-family: var(--font-mono);
-  font-size: var(--fz-xxs);
-  line-height: 1;
 
   a {
-    padding: 10px;
+    padding: 8px 0;
+  }
+
+  a:first-child {
+    margin-right: auto;
   }
 `;
 
 const Footer = () => (
   <StyledFooter>
-    <StyledSocialLinks>
-      <ul>
-        {socialMedia &&
-            socialMedia.map(({ name, url, ariaLabel }, i) => (
-              <li key={i}>
-                <a href={url} aria-label={ariaLabel || name}>
-                  <Icon name={name} />
-                </a>
-              </li>
-            ))}
-      </ul>
-    </StyledSocialLinks>
-
-    <StyledCredit tabindex="-1">
-      <a href="https://github.com/oelbourki/oelbourki.github.io">
-        <div>Otmane El Bourki</div>
-      </a>
-    </StyledCredit>
+    <div className="wrap">
+      <a href={`mailto:${email}`}>{email}</a>
+      {socialMedia.map(({ name, url, ariaLabel }) => (
+        <a key={name} href={url} aria-label={ariaLabel} target="_blank" rel="noopener noreferrer">
+          {name}
+        </a>
+      ))}
+    </div>
   </StyledFooter>
 );
 

@@ -3,7 +3,7 @@ date: '2024-10-01'
 title: 'Systems & Hardware-Accelerated AI · Academic'
 company: 'École 42 Paris'
 location: 'Paris, France'
-range: 'Oct 2024 – Feb 2025'
+range: 'Oct 2024 to Feb 2025'
 url: 'https://42.fr/'
 ---
 

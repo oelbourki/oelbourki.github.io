@@ -1,9 +1,11 @@
 ---
 date: '2025-02-01'
-title: 'AI Engineer · Fixed-term contract'
+title: 'AI Engineer'
 company: 'Impactera'
 location: 'Paris, France (Remote)'
-range: 'Feb 2025 – Feb 2026'
+range: 'Feb 2025 to Feb 2026'
+summary: 'A team of agents that gathers data, reads documents and drafts reports for financial consultants.'
+result: 'Reports in 30 minutes instead of half a day'
 url: 'https://impactera.com/'
 ---
 

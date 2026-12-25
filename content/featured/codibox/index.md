@@ -3,6 +3,7 @@ order: 3
 date: '2024-11-01'
 title: 'codibox'
 cover: './cover.png'
+alt: 'A demo app running Python code through codibox and reporting that it executed successfully'
 github: 'https://github.com/oelbourki/codibox'
 external: ''
 label: 'Open Source'
@@ -15,4 +16,4 @@ tech:
   - Artifact Recovery
 ---
 
-Python package for safe and flexible Python code execution, supporting both Docker (isolated) and Host (fast) backends. Automatically handles code outputs like images, CSV files, and markdown. Open-sourced on PyPI for AI-generated code execution.
+A Python package that runs AI-written code inside Docker and brings back the charts, files and text it produced. Published on PyPI, and made to drop into agent frameworks.

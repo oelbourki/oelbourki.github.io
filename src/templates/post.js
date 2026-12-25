@@ -5,47 +5,69 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { Layout } from '@components';
 
-const StyledPostContainer = styled.main`
-  max-width: 1000px;
-`;
-const StyledPostHeader = styled.header`
-  margin-bottom: 50px;
-  .tag {
-    margin-right: 10px;
-  }
-`;
-const StyledPostContent = styled.div`
-  margin-bottom: 100px;
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    margin: 2em 0 1em;
+const Article = styled.main`
+  padding: 56px 0 96px;
+
+  .wrap {
+    max-width: 808px;
   }
 
-  p {
-    margin: 1em 0;
-    line-height: 1.5;
-    color: var(--light-slate);
+  h1 {
+    margin-bottom: 20px;
+    font-size: clamp(32px, 4.6vw, 48px);
   }
 
-  a {
-    ${({ theme }) => theme.mixins.inlineLink};
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    color: var(--soft);
   }
 
-  code {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
-    border-radius: var(--border-radius);
-    font-size: var(--fz-sm);
-    padding: 0.2em 0.4em;
+  h2 {
+    margin: 2em 0 0.6em;
+    font-size: var(--size-lead);
   }
 
-  pre code {
-    background-color: transparent;
-    padding: 0;
+  table {
+    width: 100%;
+    margin: 1.5em 0;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  @media (max-width: 520px) {
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: var(--size-small);
+      line-height: 1.4;
+    }
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  pre {
+    overflow-x: auto;
+  }
+
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+    padding: 0.1em 0.3em;
+    background: var(--panel);
   }
 `;
 
@@ -55,45 +77,40 @@ const PostTemplate = ({ data, location }) => {
 
   return (
     <Layout location={location} title={title} description={description}>
-      <StyledPostContainer>
-        <span className="breadcrumb">
-          <span className="arrow">&larr;</span>
-          <Link to="/writing">All writing</Link>
-        </span>
-
-        <StyledPostHeader>
-          <h1 className="medium-heading">{title}</h1>
-          <p className="subtitle">
-            <time>
-              {new Date(date).toLocaleDateString('en-US', {
+      <Article>
+        <div className="wrap">
+          <p>
+            <Link to="/writing">All writing</Link>
+          </p>
+          <h1>{title}</h1>
+          <p className="meta">
+            <time dateTime={date.slice(0, 10)}>
+              {new Date(date).toLocaleDateString('en-GB', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
+                timeZone: 'UTC',
               })}
             </time>
-            <span>&nbsp;&mdash;&nbsp;</span>
-            {tags &&
-              tags.length > 0 &&
-              tags.map((tag, i) => (
-                <Link key={i} to={`/writing/tags/${kebabCase(tag)}/`} className="tag">
-                  #{tag}
-                </Link>
-              ))}
+            {(tags || []).map(tag => (
+              <Link key={tag} to={`/writing/tags/${kebabCase(tag)}/`}>
+                {tag}
+              </Link>
+            ))}
           </p>
-        </StyledPostHeader>
-
-        <StyledPostContent dangerouslySetInnerHTML={{ __html: html }} />
-      </StyledPostContainer>
+          <div dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
+      </Article>
     </Layout>
   );
 };
 
-export default PostTemplate;
-
 PostTemplate.propTypes = {
-  data: PropTypes.object,
-  location: PropTypes.object,
+  data: PropTypes.object.isRequired,
+  location: PropTypes.object.isRequired,
 };
+
+export default PostTemplate;
 
 export const pageQuery = graphql`
   query($path: String!) {

@@ -1,423 +1,134 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React from 'react';
 import styled from 'styled-components';
-import { srConfig } from '@config';
-import sr from '@utils/sr';
-import { usePrefersReducedMotion } from '@hooks';
 
-const links = [
-  { label: 'Club', href: 'https://1337ai.hackai.ma/' },
-  { label: 'ThinkAI', href: 'https://thinkai.ma/' },
-  { label: 'HackAI', href: 'https://hackai.ma/' },
-  { label: 'ThinkAI 2023 film', href: 'https://www.youtube.com/watch?v=HOC9x9SLyYA' },
-  {
-    label: 'Press ’24',
-    href:
-      'https://fr.le360.ma/economie/ben-guerir-lancement-de-la-2eme-edition-du-think-ia-maroc-le-premier-hackathon-de-son-genre-dans-le_U74KY3Q2NVFHLEEZTWG26PPYFA/',
-  },
-];
+const Section = styled.section`
+  padding: 88px 0;
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    color: var(--soft);
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  h2 + p {
+    margin-top: 14px;
+  }
+
+  h3 {
+    margin: 48px 0 12px;
+  }
+
+  .certificates {
+    columns: 2;
+    column-gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .certificates li {
+    break-inside: avoid;
+    padding: 5px 0;
+  }
+
+  @media (max-width: 760px) {
+    padding: 64px 0;
+
+    .photos {
+      gap: 8px;
+    }
+
+    .certificates {
+      columns: 1;
+    }
+  }
+`;
 
 const photos = [
   {
     src: '/community/ml-lecture-2022.jpg',
-    alt: 'Otmane El Bourki presenting Intro to Machine Learning at 1337 in 2022',
-    caption: '2022 · Intro to ML lecture',
+    alt: 'Otmane presenting an introduction to machine learning to a full room at 1337',
+    caption: 'Teaching machine learning, 2022',
     position: 'center 40%',
   },
   {
     src: '/community/thinkai-2024-mentor.jpg',
-    alt: 'Otmane El Bourki as ThinkAI 2024 mentor with mentor badge',
-    caption: 'ThinkAI 2024 · Mentor',
-    position: 'center 12%',
+    alt: 'Otmane at ThinkAI 2024 wearing a mentor badge',
+    caption: 'Mentor at ThinkAI, 2024',
+    position: 'center 18%',
   },
   {
     src: '/community/hackai-2025-mentor-backdrop.jpg',
-    alt: 'Otmane El Bourki as HackAI 2025 mentor in front of the event backdrop',
-    caption: 'HackAI 2025 · Mentor',
-    position: 'center 20%',
+    alt: 'Otmane in front of the HackAI 2025 backdrop',
+    caption: 'Mentor at HackAI, 2025',
+    position: 'center 26%',
   },
 ];
 
-const StyledCommunitySection = styled.section`
-  max-width: 1100px;
+const verify = id => `https://www.coursera.org/account/accomplishments/verify/${id}`;
 
-  .copy {
-    min-width: 0;
-    max-width: 40em;
-  }
+const certificates = [
+  ['AI Infrastructure, Google Cloud, 2026', verify('XKGGNMQVK2RK')],
+  ['Concurrent Programming with GPUs, Johns Hopkins, 2026', verify('N0MT16TO76P9')],
+  ['Introduction to LangGraph, LangChain, 2025'],
+  ['Red Teaming LLM Applications, DeepLearning.AI, 2025'],
+  ['Building and Evaluating Advanced RAG, DeepLearning.AI, 2024'],
+  ['Winter School on Generative AI, École Centrale Casablanca, 2024', '/winter_school.pdf'],
+];
 
-  .lead {
-    margin: 0 0 20px;
-    color: var(--text-secondary);
-    font-size: var(--fz-lg);
-    line-height: 1.6;
-
-    strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .proof {
-      color: var(--accent-secondary);
-      font-weight: 600;
-    }
-  }
-
-  .bullets {
-    ${({ theme }) => theme.mixins.fancyList};
-    margin: 0 0 24px;
-    color: var(--text-secondary);
-    font-size: var(--fz-md);
-    line-height: 1.55;
-
-    li {
-      margin-bottom: 8px;
-    }
-
-    strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-  }
-`;
-
-const LinkRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-`;
-
-const LinkChip = styled.a`
-  ${({ theme }) => theme.mixins.outlineNeutral};
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  font-size: var(--fz-xs);
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-bright);
-    outline-offset: 3px;
-  }
-`;
-
-const PhotoGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: clamp(28px, 4vw, 40px);
-  max-width: 760px;
-
-  @media (max-width: 480px) {
-    gap: 8px;
-  }
-`;
-
-const PhotoFigure = styled.figure`
-  margin: 0;
-  min-width: 0;
-
-  figcaption {
-    margin-top: 8px;
-    font-family: var(--font-mono);
-    font-size: var(--fz-xxs);
-    color: var(--text-tertiary);
-    line-height: 1.35;
-  }
-`;
-
-const PhotoButton = styled.button`
-  ${({ theme }) => theme.mixins.boxShadow};
-  display: block;
-  position: relative;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  aspect-ratio: ${props => props.$ratio || '1 / 1'};
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  border: 0.5px solid var(--bg-border);
-  background: var(--bg-elevated);
-  cursor: zoom-in;
-  transition: border-color 0.2s, transform 0.2s;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-bright);
-    outline-offset: 3px;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: ${props => props.$position || 'center'};
-    display: block;
-  }
-`;
-
-const LightboxOverlay = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.88);
-  cursor: zoom-out;
-
-  @media (max-width: 480px) {
-    padding: 16px;
-  }
-`;
-
-const LightboxPanel = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: min(960px, 100%);
-  max-height: 100%;
-  cursor: default;
-
-  img {
-    display: block;
-    max-width: 100%;
-    max-height: min(78vh, 900px);
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: var(--border-radius);
-    border: 0.5px solid var(--bg-border);
-    background: var(--bg-elevated);
-  }
-
-  .caption {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
-    color: var(--text-secondary);
-    text-align: center;
-  }
-
-  .count {
-    font-family: var(--font-mono);
-    font-size: var(--fz-xxs);
-    color: var(--text-tertiary);
-  }
-`;
-
-const LightboxControl = styled.button`
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: 0.5px solid var(--bg-border);
-  border-radius: 999px;
-  background: rgba(10, 10, 10, 0.7);
-  color: var(--text-primary);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--accent-border);
-    color: var(--accent-bright);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-bright);
-    outline-offset: 3px;
-  }
-
-  &.prev {
-    left: -56px;
-  }
-
-  &.next {
-    right: -56px;
-  }
-
-  &.close {
-    top: -8px;
-    right: -8px;
-    transform: none;
-    width: 36px;
-    height: 36px;
-    font-size: 18px;
-  }
-
-  @media (max-width: 900px) {
-    &.prev {
-      left: 0;
-    }
-
-    &.next {
-      right: 0;
-    }
-
-    &.close {
-      right: 0;
-      top: -44px;
-    }
-  }
-`;
-
-const Community = () => {
-  const revealContainer = useRef(null);
-  const closeBtnRef = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(null);
-  const isOpen = activeIndex !== null;
-  const active = isOpen ? photos[activeIndex] : null;
-
-  const close = useCallback(() => setActiveIndex(null), []);
-  const showPrev = useCallback(() => {
-    setActiveIndex(i => (i === null ? i : (i + photos.length - 1) % photos.length));
-  }, []);
-
-  const showNext = useCallback(() => {
-    setActiveIndex(i => (i === null ? i : (i + 1) % photos.length));
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    sr.reveal(revealContainer.current, srConfig());
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return undefined;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
-
-    const onKeyDown = event => {
-      if (event.key === 'Escape') {
-        close();
-      } else if (event.key === 'ArrowLeft') {
-        showPrev();
-      } else if (event.key === 'ArrowRight') {
-        showNext();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isOpen, close, showPrev, showNext]);
-
-  const lightbox =
-    isOpen &&
-    active &&
-    typeof document !== 'undefined' &&
-    createPortal(
-      <LightboxOverlay role="presentation" onClick={close}>
-        <LightboxPanel
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.caption}
-          onClick={event => event.stopPropagation()}>
-          <LightboxControl
-            ref={closeBtnRef}
-            type="button"
-            className="close"
-            aria-label="Close photo"
-            onClick={close}>
-            ×
-          </LightboxControl>
-          <LightboxControl
-            type="button"
-            className="prev"
-            aria-label="Previous photo"
-            onClick={showPrev}>
-            ‹
-          </LightboxControl>
-          <LightboxControl
-            type="button"
-            className="next"
-            aria-label="Next photo"
-            onClick={showNext}>
-            ›
-          </LightboxControl>
-          <img src={active.src} alt={active.alt} />
-          <p className="caption">{active.caption}</p>
-          <span className="count">
-            {activeIndex + 1} / {photos.length}
-          </span>
-        </LightboxPanel>
-      </LightboxOverlay>,
-      document.body,
-    );
-
-  return (
-    <StyledCommunitySection id="community" ref={revealContainer}>
-      <h2 className="numbered-heading">Community</h2>
-
-      <div className="copy">
-        <p className="lead">
-          Founded <strong>1337 AI</strong> — <span className="proof">300+</span> member AI
-          engineering community at 1337 / UM6P.
-        </p>
-
-        <ul className="bullets">
-          <li>
-            Founded &amp; scaled 1337 AI as President; 2 bootcamps + 6 workshops (Python, ML,
-            generative AI).
-          </li>
-          <li>
-            Co-mentor at <strong>ThinkAI 2023–24</strong> and <strong>HackAI 2025</strong>,
-            alongside mentors from Hugging Face and peers at those events.
-          </li>
-          <li>
-            Campus presence at UM6P — club booths, Discord onboarding, and student AI outreach.
-          </li>
-        </ul>
-
-        <LinkRow>
-          {links.map(({ label, href }) => (
-            <LinkChip key={href} href={href} target="_blank" rel="noopener noreferrer">
-              {label}
-            </LinkChip>
-          ))}
-        </LinkRow>
-      </div>
-
-      <PhotoGrid>
-        {photos.map((photo, i) => (
-          <PhotoFigure key={photo.src}>
-            <PhotoButton
-              type="button"
-              $position={photo.position}
-              aria-label={`View larger: ${photo.caption}`}
-              onClick={() => setActiveIndex(i)}>
-              <img src={photo.src} alt={photo.alt} width={420} height={420} loading="lazy" />
-            </PhotoButton>
-            <figcaption>{photo.caption}</figcaption>
-          </PhotoFigure>
+const Community = () => (
+  <Section id="community">
+    <div className="wrap">
+      <h2>Community</h2>
+      <p>
+        I founded <a href="https://1337ai.hackai.ma/">1337 AI</a>, a student community of more than
+        300 members, and ran two bootcamps and six workshops. I have mentored at the{' '}
+        <a href="https://thinkai.ma/">ThinkAI</a> and <a href="https://hackai.ma/">HackAI</a>{' '}
+        hackathons since 2023.
+      </p>
+      <div className="photos">
+        {photos.map(({ src, alt, caption, position }) => (
+          <figure key={src}>
+            <img
+              src={src}
+              alt={alt}
+              width={400}
+              height={300}
+              loading="lazy"
+              style={{ objectPosition: position }}
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
         ))}
-      </PhotoGrid>
-
-      {lightbox}
-    </StyledCommunitySection>
-  );
-};
+      </div>
+      <h3>Certificates</h3>
+      <ul className="certificates">
+        {certificates.map(([name, url]) => (
+          <li key={name}>{url ? <a href={url}>{name}</a> : name}</li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+);
 
 export default Community;

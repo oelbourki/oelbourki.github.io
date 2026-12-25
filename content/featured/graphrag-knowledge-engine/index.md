@@ -2,7 +2,6 @@
 order: 1
 date: '2026-01-01'
 title: 'GraphRAG Knowledge Engine'
-cover: './cover.png'
 github: ''
 external: ''
 cta: '/writing/graphrag-production'
