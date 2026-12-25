@@ -17,20 +17,33 @@ const escapeXml = s =>
 
 function buildSvg(width, height) {
   const u = width / 1200;
-  const font = "'Schibsted Grotesk', Inter, system-ui, sans-serif";
+  const font = 'Geist, Inter, system-ui, sans-serif';
   const text = (y, size, weight, fill, value) =>
     `<text x="${72 * u}" y="${y * u}" fill="${fill}" font-family="${font}" font-size="${
       size * u
     }" font-weight="${weight}" letter-spacing="${-0.02 * size * u}">${escapeXml(value)}</text>`;
 
+  const scale = ['#3b1c6b', '#6a2180', '#9b2e7f', '#cc3f71', '#f1605d', '#fd9567', '#fec98d'];
+  const cells = [0, 1, 2, 3, 4]
+    .flatMap(row =>
+      Array.from({ length: 71 }, (_, col) => {
+        const age = (col + [3, 17, 9, 25, 13][row]) % [23, 31, 19, 37, 27][row];
+        const fill = scale[Math.min(Math.floor(age / 4.5), scale.length - 1)];
+        return `<rect x="${col * 17 * u}" y="${(545 + row * 17) * u}" width="${14 * u}" height="${
+          14 * u
+        }" fill="${fill}"/>`;
+      }),
+    )
+    .join('');
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <rect width="${width}" height="${height}" fill="#ffffff"/>
-  <rect y="${470 * u}" width="${width}" height="${160 * u}" fill="#ffe34d"/>
-  ${text(160, 72, 700, '#16181d', 'I build AI that can show')}
-  ${text(244, 72, 700, '#16181d', 'where its answers come from')}
-  ${text(336, 32, 400, '#565b64', 'Retrieval, agents and inference for LLM systems')}
-  ${text(562, 36, 700, '#16181d', 'Otmane El Bourki, AI engineer')}
+  <rect width="${width}" height="${height}" fill="#150e26"/>
+  ${cells}
+  ${text(150, 80, 600, '#f8f3f5', 'I make language models')}
+  ${text(242, 80, 600, '#f8f3f5', 'fast, grounded and useful')}
+  ${text(344, 34, 500, '#fe9f7d', 'Otmane El Bourki, AI engineer')}
+  ${text(394, 28, 400, '#b9aec6', 'Retrieval, agents and inference')}
 </svg>`;
 }
 

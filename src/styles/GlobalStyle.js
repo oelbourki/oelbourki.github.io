@@ -35,7 +35,7 @@ const GlobalStyle = createGlobalStyle`
 
   ::selection {
     background: var(--mark);
-    color: var(--on-mark);
+    color: #1c1330;
   }
 
   :focus-visible {
@@ -61,19 +61,20 @@ const GlobalStyle = createGlobalStyle`
   h3 {
     margin: 0;
     line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   h1 {
     font-size: var(--size-display);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
   }
 
   h2 {
     font-size: var(--size-title);
+    letter-spacing: -0.035em;
   }
 
   h3 {
@@ -105,7 +106,7 @@ const GlobalStyle = createGlobalStyle`
     padding: 0.08em 0.22em;
     margin: 0 -0.05em;
     background: var(--mark);
-    color: var(--on-mark);
+    color: #1c1330;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -128,28 +129,28 @@ const GlobalStyle = createGlobalStyle`
 
   .button {
     display: inline-block;
-    padding: 11px 20px;
-    border: 2px solid var(--ink);
-    background: var(--ink);
-    color: var(--ground);
+    padding: 12px 20px;
+    border: 1px solid var(--coral);
+    border-radius: 8px;
+    background: var(--coral);
+    color: #1c1330;
     font-weight: 600;
     line-height: 1.3;
     text-decoration: none;
   }
 
   .button:hover {
-    background: transparent;
-    color: var(--ink);
+    background: #ffa583;
   }
 
   .button.quiet {
+    border-color: var(--line);
     background: transparent;
     color: var(--ink);
   }
 
   .button.quiet:hover {
-    background: var(--ink);
-    color: var(--ground);
+    border-color: var(--soft);
   }
 
   .soft {

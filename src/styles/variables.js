@@ -1,54 +1,42 @@
 import { css } from 'styled-components';
 
 /**
- * Audit paper: black on white, and one highlighter.
- * --mark is reserved for claims with evidence behind them. Do not use it as decoration.
+ * Colours are sampled from the magma heatmap scale.
+ * The page opens and closes in the dark end and reads in the light.
  */
-const light = css`
-  color-scheme: light;
-  --ground: #ffffff;
-  --panel: #f1f2ef;
-  --ink: #16181d;
-  --soft: #565b64;
-  --line: #d3d6d0;
-  --mark: #ffe34d;
-  --on-mark: #16181d;
-`;
-
-const dark = css`
-  color-scheme: dark;
-  --ground: #1b1d21;
-  --panel: #26292e;
-  --ink: #eff0ec;
-  --soft: #aeb2b9;
-  --line: #41454c;
-  --mark: #efcf3f;
-  --on-mark: #16181d;
+export const dark = css`
+  --ground: #150e26;
+  --panel: #20163a;
+  --ink: #f8f3f5;
+  --soft: #b9aec6;
+  --line: #3b2d57;
+  --accent: #fe9f7d;
+  background: var(--ground);
+  color: var(--ink);
 `;
 
 const variables = css`
   :root {
-    ${light};
+    color-scheme: light;
+    --ground: #faf8fa;
+    --panel: #ffffff;
+    --ink: #1c1330;
+    --soft: #645a73;
+    --line: #dfd8e4;
+    --accent: #a12b6d;
+    --coral: #fb8861;
+    --mark: #ffd8c6;
 
-    --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    /* Five sizes */
     --size-small: 15px;
     --size-body: 17px;
-    --size-lead: 22px;
-    --size-title: clamp(26px, 3.2vw, 34px);
-    --size-display: clamp(36px, 5.4vw, 64px);
-  }
+    --size-lead: 21px;
+    --size-title: clamp(30px, 3.6vw, 42px);
+    --size-display: clamp(40px, 6vw, 76px);
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      ${dark};
-    }
-  }
-
-  :root[data-theme='dark'] {
-    ${dark};
+    --radius: 12px;
   }
 `;
 

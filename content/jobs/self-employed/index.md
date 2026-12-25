@@ -5,7 +5,8 @@ company: 'Independent'
 location: 'Paris, France'
 range: 'Feb 2026 to Jun 2026'
 summary: 'Three projects of my own: a sandbox for AI-written code, a property research agent, and the GraphRAG engine above.'
-result: 'Property research cut from about 3 hours to 15 minutes'
+result: '3 hours to 15 minutes'
+context: 'for a property research report'
 url: ''
 ---
 

@@ -44,7 +44,7 @@ const Article = styled.main`
   }
 
   th {
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
   @media (max-width: 520px) {

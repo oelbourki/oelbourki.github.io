@@ -19,7 +19,7 @@ const StyledFrench = styled.main`
   h2 {
     margin: 56px 0 20px;
     padding-bottom: 12px;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
   .item {

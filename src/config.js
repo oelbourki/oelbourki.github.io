@@ -28,13 +28,14 @@ module.exports = {
   navLinks: [
     { name: 'Experience', url: '/#experience' },
     { name: 'Projects', url: '/#projects' },
+    { name: 'About', url: '/#about' },
     { name: 'Writing', url: '/writing' },
     { name: 'Contact', url: '/#contact' },
   ],
 
   colors: {
     green: '#16181d',
-    navy: '#ffffff',
-    darkNavy: '#ffffff',
+    navy: '#150e26',
+    darkNavy: '#150e26',
   },
 };

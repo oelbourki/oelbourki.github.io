@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { Link } from 'gatsby';
 import styled from 'styled-components';
 
 /** Worked example. Every company and document here is invented. */
@@ -82,34 +81,40 @@ const documents = [
   },
 ];
 
-const Figure = styled.section`
+const Figure = styled.div`
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--panel);
-  padding: 32px 0 40px;
 
   .question {
+    letter-spacing: -0.02em;
     margin: 2px 0 20px;
     max-width: none;
     font-size: var(--size-lead);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
   }
 
   .tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-bottom: 2px solid var(--ink);
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--ground);
   }
 
   .tabs button {
-    padding: 11px 4px;
+    padding: 10px 4px;
     border: 0;
+    border-radius: 7px;
     background: none;
     font-weight: 600;
     text-align: center;
   }
 
   .tabs button:hover {
-    background: var(--ground);
+    color: var(--accent);
   }
 
   .tabs button[aria-selected='true'] {
@@ -125,6 +130,7 @@ const Figure = styled.section`
   }
 
   .sheet {
+    border-radius: 8px;
     background: var(--ground);
     padding: 12px 16px 14px;
   }
@@ -151,7 +157,7 @@ const Figure = styled.section`
   }
 
   .passage.split {
-    border-left-color: var(--ink);
+    border-left-color: var(--accent);
   }
 
   .passage.split + .passage.split {
@@ -170,8 +176,8 @@ const Figure = styled.section`
   }
 
   .passage b {
-    font-weight: 700;
-    box-shadow: inset 0 -2px 0 var(--ink);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
 
   .graph ol {
@@ -182,8 +188,9 @@ const Figure = styled.section`
 
   .graph li {
     padding: 10px 14px;
-    border: 2px solid var(--ink);
-    background: var(--ground);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--panel);
     font-weight: 600;
     line-height: 1.3;
   }
@@ -192,7 +199,8 @@ const Figure = styled.section`
     position: relative;
     padding: 12px 0 12px 18px;
     margin-left: 24px;
-    border-width: 0 0 0 2px;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
     background: none;
     color: var(--soft);
     font-size: var(--size-small);
@@ -207,8 +215,8 @@ const Figure = styled.section`
   }
 
   .graph.walked li:not(.link) {
-    background: var(--ink);
-    color: var(--ground);
+    background: var(--accent);
+    color: #ffffff;
   }
 
   .why h3 {
@@ -222,7 +230,7 @@ const Figure = styled.section`
     align-items: end;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--line);
   }
 
   .answer p {
@@ -243,7 +251,7 @@ const Figure = styled.section`
   }
 
   @media (max-width: 900px) {
-    padding: 24px 0 32px;
+    padding: 20px;
 
     .stage {
       grid-template-columns: minmax(0, 1fr);
@@ -265,11 +273,12 @@ const Figure = styled.section`
     .tabs {
       display: flex;
       justify-content: space-between;
+      overflow-x: auto;
     }
 
     .tabs button {
-      padding: 12px 4px;
-      font-size: var(--size-small);
+      padding: 12px 3px;
+      font-size: 13px;
     }
   }
 `;
@@ -315,11 +324,11 @@ const Trace = () => {
 
   return (
     <Figure aria-labelledby="trace-question">
-      <div className="wrap">
+      <div>
         <p className="soft">Follow one question from the documents to the answer. Pick a step.</p>
-        <h2 className="question" id="trace-question">
+        <h4 className="question" id="trace-question">
           Who guarantees the Harbour Street loan?
-        </h2>
+        </h4>
 
         <div className="tabs" role="tablist" aria-label="Pipeline steps">
           {steps.map(({ name }, i) => (
@@ -377,10 +386,7 @@ const Trace = () => {
             ) : (
               <p className="soft">No answer yet. The evidence comes first.</p>
             )}
-            <p className="note">
-              An example with invented companies, based on my GraphRAG engine for financial
-              documents. <Link to="/writing/graphrag-production">Read how it works</Link>
-            </p>
+            <p className="note">The companies here are invented. The steps follow my engine.</p>
           </div>
         </div>
       </div>

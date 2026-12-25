@@ -2,9 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { graphql, Link } from 'gatsby';
 import styled from 'styled-components';
+import { StaticImage } from 'gatsby-plugin-image';
 import {
   Layout,
-  Trace,
+  Header,
+  Batching,
   Experience,
   Work,
   WritingList,
@@ -12,30 +14,60 @@ import {
   Community,
   Contact,
 } from '@components';
+import { dark } from '../styles/variables';
 import { email } from '@config';
 
-const Intro = styled.section`
-  padding: 44px 0 48px;
+const Opening = styled.div`
+  ${dark};
+  padding-bottom: 56px;
 
-  .wrap {
+  .intro {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 24px 48px;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 32px 72px;
     align-items: end;
+    padding-top: 36px;
+    padding-bottom: 52px;
+  }
+
+  h1 {
+    max-width: 12.5em;
+  }
+
+  .lead {
+    max-width: 36em;
+    margin-top: 24px;
+    color: var(--soft);
+    font-size: var(--size-lead);
+    line-height: 1.5;
+  }
+
+  .lead strong {
+    color: var(--ink);
+    font-weight: 500;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 28px;
   }
 
-  @media (max-width: 900px) {
-    padding: 24px 0 36px;
+  .photo {
+    border-radius: var(--radius);
+  }
 
-    .wrap {
+  @media (max-width: 860px) {
+    .intro {
       grid-template-columns: minmax(0, 1fr);
+      padding-top: 16px;
+      padding-bottom: 40px;
+    }
+
+    .photo {
+      order: -1;
+      width: 104px;
     }
   }
 `;
@@ -54,31 +86,46 @@ const WritingSection = styled.section`
 `;
 
 const IndexPage = ({ location, data }) => (
-  <Layout location={location}>
+  <Layout location={location} bare>
     <main>
-      <Intro>
-        <div className="wrap">
-          <h1>I build AI that can show where its answers come from</h1>
+      <Opening>
+        <Header />
+        <div className="wrap intro">
           <div>
-            <p>
-              I’m Otmane, an AI engineer working between Paris and Rabat. I spend my time on
-              retrieval, agents and inference for LLM systems that people use at work, currently at
-              ALTEN.
+            <h1>I make language models fast, grounded and useful</h1>
+            <p className="lead">
+              I’m <strong>Otmane El Bourki</strong>, an <strong>AI engineer</strong> with 3+ years
+              in production, working between Paris and Rabat. I build retrieval, agents and
+              inference, currently at ALTEN.
             </p>
             <div className="actions">
-              <a className="button" href={`mailto:${email}`}>
-                Email me
+              <a className="button" href="#projects">
+                See my work
               </a>
               <a className="button quiet" href="/resume.pdf">
-                Resume (PDF)
+                Resume
+              </a>
+              <a className="button quiet" href={`mailto:${email}`}>
+                Email
               </a>
             </div>
           </div>
+          <StaticImage
+            className="photo"
+            src="../images/me-headshot.jpg"
+            width={540}
+            quality={90}
+            placeholder="none"
+            loading="eager"
+            formats={['AUTO', 'WEBP']}
+            alt="Otmane El Bourki"
+          />
         </div>
-      </Intro>
-      <Trace />
+        <Batching />
+      </Opening>
       <Experience />
       <Work />
+      <About />
       <WritingSection id="writing">
         <div className="wrap">
           <h2>Writing</h2>
@@ -88,7 +135,6 @@ const IndexPage = ({ location, data }) => (
           </Link>
         </div>
       </WritingSection>
-      <About />
       <Community />
       <Contact />
     </main>

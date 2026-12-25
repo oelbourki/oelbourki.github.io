@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 import { email } from '@config';
+import { dark } from '../../styles/variables';
 
 const Section = styled.section`
-  background: var(--ink);
-  color: var(--ground);
-  padding: 72px 0 76px;
+  ${dark};
+  padding: 88px 0 92px;
 
   p {
     margin-top: 14px;
@@ -17,11 +17,12 @@ const Section = styled.section`
     display: inline-block;
     margin-top: 10px;
     font-size: clamp(22px, 3.2vw, 34px);
-    font-weight: 700;
+    color: var(--accent);
+    font-weight: 600;
   }
 
   :focus-visible {
-    outline-color: var(--ground);
+    outline-color: var(--ink);
   }
 `;
 

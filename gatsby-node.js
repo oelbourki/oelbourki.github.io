@@ -18,6 +18,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       showInProjects: Boolean
       summary: String
       result: String
+      context: String
       alt: String
     }
   `;

@@ -1,8 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 import { email, socialMedia } from '@config';
+import { dark } from '../styles/variables';
 
 const StyledFooter = styled.footer`
+  ${dark};
+  border-top: 1px solid var(--line);
   padding: 28px 0 40px;
   font-size: var(--size-small);
 

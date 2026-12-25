@@ -6,7 +6,7 @@ import styled from 'styled-components';
 const List = styled.ul`
   margin: 28px 0 0;
   padding: 0;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line);
   list-style: none;
 
   li {

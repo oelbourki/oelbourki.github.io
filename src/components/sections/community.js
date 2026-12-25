@@ -21,6 +21,7 @@ const Section = styled.section`
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: var(--radius);
   }
 
   figcaption {

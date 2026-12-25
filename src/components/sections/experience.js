@@ -6,21 +6,21 @@ const Section = styled.section`
   padding: 88px 0 0;
 
   .list {
-    margin-top: 28px;
-    border-top: 2px solid var(--ink);
+    margin-top: 36px;
   }
 
   .job {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    gap: 4px 32px;
+    grid-template-columns: 170px minmax(0, 1fr) minmax(0, 300px);
+    gap: 6px 40px;
     padding: 26px 0;
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
 
   .dates {
-    margin: 4px 0 0;
+    margin: 3px 0 0;
     color: var(--soft);
+    font-size: var(--size-small);
   }
 
   .job h3 + p {
@@ -28,9 +28,19 @@ const Section = styled.section`
   }
 
   .result {
-    font-size: var(--size-lead);
+    margin: 0;
+    font-size: var(--size-small);
+    color: var(--soft);
+  }
+
+  .result strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--accent);
+    font-size: 27px;
     font-weight: 600;
-    line-height: 1.45;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
   }
 
   summary {
@@ -55,11 +65,12 @@ const Section = styled.section`
     margin-top: 8px;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     padding-top: 64px;
 
     .job {
       grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
   }
 `;
@@ -81,6 +92,7 @@ const Experience = () => {
             range
             summary
             result
+            context
           }
           html
         }
@@ -93,26 +105,29 @@ const Experience = () => {
       <div className="wrap">
         <h2>Experience</h2>
         <div className="list">
-          {jobs.nodes.map(({ frontmatter: { title, company, range, summary, result }, html }) => (
-            <article className="job" key={company}>
-              <p className="dates">{range}</p>
-              <div>
-                <h3>
-                  {company}, {title}
-                </h3>
-                <p>{summary}</p>
+          {jobs.nodes.map(
+            ({ frontmatter: { title, company, range, summary, result, context }, html }) => (
+              <article className="job" key={company}>
+                <p className="dates">{range}</p>
+                <div>
+                  <h3>
+                    {company}, {title}
+                  </h3>
+                  <p>{summary}</p>
+                  <details>
+                    <summary>What I built{company !== 'Independent' && ` at ${company}`}</summary>
+                    <div dangerouslySetInnerHTML={{ __html: html }} />
+                  </details>
+                </div>
                 {result && (
                   <p className="result">
-                    <mark>{result}</mark>
+                    <strong>{result}</strong>
+                    {context}
                   </p>
                 )}
-                <details>
-                  <summary>What I built{company !== 'Independent' && ` at ${company}`}</summary>
-                  <div dangerouslySetInnerHTML={{ __html: html }} />
-                </details>
-              </div>
-            </article>
-          ))}
+              </article>
+            ),
+          )}
         </div>
       </div>
     </Section>

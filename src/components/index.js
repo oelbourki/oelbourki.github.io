@@ -2,6 +2,7 @@ export { default as Head } from './head';
 export { default as Layout } from './layout';
 export { default as Header } from './header';
 export { default as Footer } from './footer';
+export { default as Batching } from './batching';
 export { default as Trace } from './trace';
 export { default as Experience } from './sections/experience';
 export { default as Work } from './sections/work';
