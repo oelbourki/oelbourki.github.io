@@ -170,7 +170,6 @@ module.exports = {
         ],
       },
     },
-    // Analytics: Universal Analytics (UA-) is shut down. Add GA4 later with gatsby-plugin-google-gtag + a G-XXXXXXXX ID.
     // Must be last: generates `_headers` and `_redirects` for Netlify
     `gatsby-plugin-netlify`,
   ],
